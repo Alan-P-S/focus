@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus — Study Tracker</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --bg: #f8f7f4;
+  --card: #ffffff;
+  --text: #272822;
+  --muted: #92918a;
+  --accent: #d97757;
+  --green: #748b72;
+  --border: #eeece6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.container {
+  max-width: 1120px;
+  margin: auto;
+  padding: 35px 24px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.logo span { color: var(--accent); }
+
+.tagline {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.greeting h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  margin: 0 0 8px;
+}
+
+.greeting p {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.timer-card {
+  text-align: center;
+}
+
+.card-heading {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.modes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 25px 0;
+}
+
+/* History list */
+#sessionHistory {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.subject-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.subject-area label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #888;
+}
+
+.subject-area input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e5e2ef;
+    border-radius: 10px;
+    background: #faf9ff;
+    color: #292638;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.subject-area input:focus {
+    border-color: #8b7bff;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(139, 123, 255, 0.12);
+}
+
+.subject-area input::placeholder {
+    color: #aaa5b8;
+}
+
+/* Individual session */
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: #faf9ff;
+    border: 1px solid #eeecf5;
+    border-radius: 14px;
+    transition: all 0.2s ease;
+}
+
+.history-item:hover {
+    background: #f4f1ff;
+    border-color: #ded8ff;
+    transform: translateY(-2px);
+}
+
+/* Left section */
+.history-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.history-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eeebff;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.history-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.history-info strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #292638;
+    overflow-wrap: anywhere;
+}
+
+.history-info span {
+    font-size: 12px;
+    color: #918da1;
+}
+
+/* Right section */
+.history-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+
+.history-details strong {
+    font-size: 14px;
+    font-weight: 650;
+    color: #6554d9;
+}
+
+.history-details span {
+    font-size: 11px;
+    color: #9995a6;
+}
+
+/* Empty state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+    background: #faf9ff;
+    border: 1px dashed #ded9ef;
+    border-radius: 14px;
+}
+
+.empty-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #393548;
+}
+
+.empty-state small {
+    font-size: 12px;
+    color: #9995a6;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .history-item {
+        padding: 12px;
+    }
+
+    .history-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+}
+
+.mode {
+  border: 0;
+  padding: 10px 17px;
+  border-radius: 30px;
+  background: #f5f3ef;
+  cursor: pointer;
+  font-family: inherit;
+  color: #777;
+}
+
+.mode.active {
+  background: #f9e9e2;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.timer {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  margin: 25px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: conic-gradient(
+    var(--accent) var(--progress, 100%),
+    #f2efeb 0
+  );
+}
+
+.timer::before {
+  content: "";
+  position: absolute;
+  width: 225px;
+  height: 225px;
+  border-radius: 50%;
+  background: white;
+}
+
+.timer-content {
+  position: relative;
+  z-index: 1;
+}
+
+.time {
+  font-size: 55px;
+  font-weight: 700;
+  letter-spacing: -3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.btn {
+  padding: 14px 30px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.primary {
+  background: var(--accent);
+  color: white;
+  min-width: 135px;
+}
+
+.secondary {
+  background: #f1f0eb;
+  color: #555;
+}
+
+.subject-area {
+  margin-top: 28px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  font-family: inherit;
+  outline: none;
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.stat {
+  padding: 18px;
+  border-radius: 14px;
+  background: #f8f7f4;
+}
+.leaderboard-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    float:right;
+    padding: 5px 13px;
+    margin-inline: 5px;
+    border: 1px solid #e8e3ff;
+    border-radius: 10px;
+    background: #f7f5ff;
+    color: #705bd6;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.leaderboard-btn:hover {
+    background: #ebe6ff;
+    border-color: #cfc4ff;
+    transform: translateY(-2px);
+}
+
+.leaderboard-btn span {
+    font-size: 16px;
+}
+
+
+
+.chat-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    float:right;
+    padding: 5px 13px;
+    margin-inline: 5px;
+    border: 1px solid #e8e3ff;
+    border-radius: 10px;
+    background: #f7f5ff;
+    color: #705bd6;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chat-btn:hover {
+    background: #ebe6ff;
+    border-color: #cfc4ff;
+    transform: translateY(-2px);
+}
+
+.chat-btn span {
+    font-size: 16px;
+}
+.stat small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat h2 {
+  font-size: 26px;
+  margin: 9px 0 0;
+}
+
+.stat h2 span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.quote {
+  background: #edf1e9;
+  border: 0;
+}
+
+.quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+
+.quote small { color: #798b75; }
+
+.history {
+  margin-top: 25px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-header h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.session {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.session-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    float: right;
+    gap: 8px;
+    padding: 5px 13px;
+    border: 1px solid #eeeaf5;
+    border-radius: 10px;
+    background: #fff;
+    color: #777187;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #fff1f1;
+    border-color: #ffdada;
+    color: #e05252;
+}
+
+.logout-btn span {
+    font-size: 17px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.session small { color: var(--muted); }
+
+.duration { font-weight: 700; }
+
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 40px;
+}
+
+@media(max-width: 750px) {
+  .dashboard { grid-template-columns: 1fr; }
+  .container { padding: 22px 15px; }
+  .greeting h1 { font-size: 28px; }
+  .timer { width: 220px; height: 220px; }
+  .timer::before { width: 198px; height: 198px; }
+  .time { font-size: 46px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div>
+    <div class="logo">focus<span>.</span></div>
+    <div class="tagline">STUDY WITH INTENTION</div>
+  </div>
+  <div id="today" class="tagline"></div>
+</header>
+
+
+<button id="logoutBtn" class="logout-btn">
+    <span>↪</span> Logout
+</button> 
+<button id="leaderboardBtn" class="leaderboard-btn">
+    <span>🏆</span> Leaderboard
+</button>
+<button id="chat" class="chat-btn">
+    <span>💬</span> Chat
+</button>
+<section class="greeting">
+  <h1>Make today count.</h1>
+  <p>Small steps every day lead to remarkable results.</p>
+</section>
+
+<div class="dashboard">
+  
+  <section class="card timer-card">
+    <div class="card-heading">Focus session</div>
+    <div class="modes">
+      <button class="mode active" data-minutes="25">Pomodoro</button>
+      <button class="mode" data-minutes="50">Long focus</button>
+      <button class="mode" data-minutes="5">Short break</button>
+    </div>
+
+    <div class="timer" id="timerCircle">
+      <div class="timer-content">
+        <div class="time" id="display">25:00</div>
+        <div class="timer-label" id="timerLabel">READY TO FOCUS</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="startBtn">Start focus</button>
+      <button class="btn secondary" id="stopBtn" disabled>Stop & Save</button>
+    </div>
+
+    <div class="subject-area">
+    <label for="subject">WHAT ARE YOU STUDYING?</label>
+    <input
+        type="text"
+        id="subject"
+        placeholder="Enter your subject..."
+        autocomplete="off"
+        required
+    >
+</div>
+
+    <div class="status" id="status">Your next productive session starts here.</div>
+  </section>
+
+  <div class="right-column">
+
+    <section class="card">
+      <div class="card-heading">Your progress today</div>
+
+      <div class="stats">
+        <div class="stat">
+          <small>Study time</small>
+          <h2 id="studyTime">0 <span>min</span></h2>
+        </div>
+
+        <div class="stat">
+          <small>Sessions</small>
+          <h2 id="sessionCount">0</h2>
+        </div>
+
+        <div class="stat">
+          <small>Focus goal</small>
+          <h2>4 <span>hours</span></h2>
+        </div>
+        <div class="stat">
+  <small>Completed goal</small>
+  <h2 id="goalText">0%</h2>
+
+  <div class="progress-bar">
+    <div id="goalProgress"></div>
+  </div>
+</div>
+        
+      </div>
+    </section>
+
+    <section class="card quote">
+      <div class="card-heading">A little reminder</div>
+      <p>"It always seems impossible until it's done."</p>
+      <small>— Nelson Mandela</small>
+    </section>
+
+  </div>
+</div>
+
+<section class="card history">
+  <div class="history-header">
+    <h2>Study history</h2>
+    <small id="historyCount">Recent sessions</small>
+  </div>
+
+  <div id="sessionHistory">
+    <div class="empty">No study sessions yet. Start your first session!</div>
+  </div>
+</section>
+
+<footer>
+  Focus on progress, not perfection. ✦
+</footer>
+
+</div>
+
+<script>
+document.getElementById("leaderboardBtn").addEventListener("click", () => {
+    window.location.href = "leaderboard.html";
+});
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    const confirmLogout = confirm("Are you sure you want to logout?");
+
+    if (confirmLogout) {
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("userId");
+        sessionStorage.removeItem("userName");
+
+        window.location.href = "login.html";
+    }
+});
+// Change this to your backend URL
+const API = "http://localhost:3000/api/study-sessions";
+
+let duration = 25 * 60;
+let remaining = duration;
+let timerInterval = null;
+let startTime = null;
+let elapsedBeforeStop = 0;
+let running = false;
+let selectedMode = "Pomodoro";
+
+const display = document.getElementById("display");
+const timerCircle = document.getElementById("timerCircle");
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
+const statusText = document.getElementById("status");
+
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+
+// Format timer
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+// Update timer UI
+function updateDisplay() {
+  display.textContent = formatTime(remaining);
+
+  const progress = (remaining / duration) * 100;
+  timerCircle.style.setProperty("--progress", `${progress}%`);
+}
+
+// Select timer mode
+document.querySelectorAll(".mode").forEach(button => {
+  button.addEventListener("click", () => {
+    if (running) return;
+
+    document.querySelectorAll(".mode").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    duration = Number(button.dataset.minutes) * 60;
+    remaining = duration;
+    selectedMode = button.textContent.trim();
+
+    document.getElementById("timerLabel").textContent = "READY TO FOCUS";
+
+    updateDisplay();
+  });
+});
+
+// Start timer
+startBtn.addEventListener("click", () => {
+  if (running) return;
+
+  if (!startTime) {
+    startTime = new Date().toISOString();
+    elapsedBeforeStop = 0;
+  }
+
+  running = true;
+
+  startBtn.disabled = true;
+  stopBtn.disabled = false;
+
+  document.getElementById("timerLabel").textContent = "FOCUS IN PROGRESS";
+  statusText.textContent = "Stay focused. You've got this!";
+
+  const startedAt = Date.now() - elapsedBeforeStop * 1000;
+
+  timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+
+    elapsedBeforeStop = Math.min(elapsed, duration);
+    remaining = Math.max(0, duration - elapsed);
+
+    updateDisplay();
+
+    if (remaining <= 0) {
+      finishSession();
+    }
+  }, 250);
+});
+
+// Stop and save
+stopBtn.addEventListener("click", () => {
+  finishSession();
+});
+
+async function finishSession() {
+  if (!running || !startTime) return;
+
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  running = false;
+
+  const endTime = new Date();
+  const actualSeconds = Math.min(elapsedBeforeStop, duration);
+  const subject = document.getElementById("subject").value || "General Study";
+
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+
+  document.getElementById("timerLabel").textContent = "SESSION FINISHED";
+
+  if (actualSeconds < 1) {
+    statusText.textContent = "No study time to save.";
+    resetSession();
+    return;
+  }
+
+  const session = {
+    subject,
+    mode: selectedMode,
+    startTime,
+    endTime: endTime.toISOString(),
+    durationSeconds: actualSeconds
+  };
+
+  statusText.textContent = "Saving your study session...";
+
+  try {
+    const token = sessionStorage.getItem("token");
+    const response = await fetch(API, {
+      method: "POST",
+       headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+
+      body: JSON.stringify(session)
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not save session");
+    }
+
+    statusText.textContent = "Session saved successfully! Great work.";
+    await loadDashboard();
+
+  } catch (error) {
+    console.error(error);
+    statusText.textContent =
+      "Could not save session. Check your backend connection.";
+  }
+
+  resetSession();
+}
+
+function resetSession() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  running = false;
+  startTime = null;
+  elapsedBeforeStop = 0;
+  remaining = duration;
+
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+
+  updateDisplay();
+}
+
+// Load study statistics
+
+async function loadDashboard() {
+    try {
+        const token = sessionStorage.getItem("token");
+
+        // Check login
+        if (!token) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        // Fetch sessions
+        const response = await fetch(
+            "http://localhost:3000/api/study-sessions",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        // Handle expired token
+        if (response.status === 401) {
+            sessionStorage.removeItem("token");
+            sessionStorage.removeItem("userId");
+            sessionStorage.removeItem("userName");
+
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch study sessions");
+        }
+
+        const data = await response.json();
+        const sessions = data.sessions || [];
+
+        // Today's date
+        const today = new Date().toDateString();
+
+        // Exclude breaks from study statistics
+        const focusSessions = sessions.filter(
+            session => session.mode !== "Short break"
+        );
+
+        // Today's sessions
+        const todaySessions = focusSessions.filter(
+            session =>
+                new Date(session.startTime).toDateString() === today
+        );
+
+        // Calculate total study seconds
+        const totalSeconds = todaySessions.reduce(
+            (total, session) =>
+                total + Number(session.durationSeconds || 0),
+            0
+        );
+
+        const hours = Math.floor(totalSeconds / 3600);
+const minutes = Math.floor((totalSeconds % 3600) / 60);
+const seconds = totalSeconds % 60;
+        // Update today's study time
+        const studyTimeElement = document.getElementById("studyTime");
+
+        if (studyTimeElement) {
+    studyTimeElement.textContent =
+        `${hours}h ${minutes}m ${seconds}s`;
+}
+
+        // Update completed sessions count
+        const sessionCountElement =
+            document.getElementById("sessionCount");
+
+        if (sessionCountElement) {
+            sessionCountElement.textContent =
+                todaySessions.length;
+        }
+
+        // Update study goal (4 hours)
+        const goalSeconds = 4 * 60 * 60;
+        const progress = Math.min(
+            (totalSeconds / goalSeconds) * 100,
+            100
+        );
+
+        const goalProgressElement =
+            document.getElementById("goalProgress");
+
+        if (goalProgressElement) {
+            goalProgressElement.style.width = `${progress}%`;
+        }
+
+        const goalTextElement =
+            document.getElementById("goalText");
+
+        if (goalTextElement) {
+            goalTextElement.textContent =
+                `${Math.round(progress)}%`;
+        }
+
+        // Update session history
+        const historyElement =
+            document.getElementById("sessionHistory");
+
+        if (historyElement) {
+    if (sessions.length === 0) {
+        historyElement.innerHTML = `
+            <div class="empty-state">
+                <span class="empty-icon">📚</span>
+                <p>No study sessions yet</p>
+                <small>Your completed focus sessions will appear here.</small>
+            </div>
+        `;
+    } else {
+        historyElement.innerHTML = sessions.map(session => {
+            const date = new Date(session.startTime);
+
+            const safeSubject = escapeHTML(session.subject);
+            const safeMode = escapeHTML(session.mode);
+
+            const duration = Number(session.durationSeconds || 0);
+            const hours = Math.floor(duration / 3600);
+            const minutes = Math.floor((duration % 3600) / 60);
+
+            const formattedDuration = hours > 0
+                ? `${hours}h ${minutes}m`
+                : `${minutes} min`;
+
+            return `
+                <div class="history-item">
+                    <div class="history-left">
+                        <div class="history-icon">${getModeIcon(session.mode)}</div>
+
+                        <div class="history-info">
+                            <strong>${safeSubject}</strong>
+                            <span>${safeMode}</span>
+                        </div>
+                    </div>
+
+                    <div class="history-details">
+                        <strong>${formattedDuration}</strong>
+                        <span>${date.toLocaleDateString("en-IN", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric"
+                        })}</span>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+}
+
+        console.log("Dashboard loaded successfully", sessions);
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+    }
+}
+
+
+// Prevent HTML injection in session history
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+
+
+
+// Load dashboard when page opens
+document.addEventListener("DOMContentLoaded", loadDashboard);
+
+
+// Render recent sessions
+function renderHistory(sessionsData) {
+  const list = document.getElementById("historyList");
+
+  if (!sessionsData.length) {
+    list.innerHTML =
+      '<div class="empty">No study sessions yet. Start your first session!</div>';
+    return;
+  }
+
+  list.innerHTML = sessionsData.map(session => {
+    const minutes = Math.floor(session.durationSeconds / 60);
+
+    const time = new Date(session.startTime).toLocaleTimeString(
+      "en-IN",
+      { hour: "2-digit", minute: "2-digit" }
+    );
+
+    return `
+      <div class="session">
+        <div class="session-left">
+          <div class="dot"></div>
+          <div>
+            <strong>${escapeHTML(session.subject)}</strong><br>
+            <small>${time} · ${escapeHTML(session.mode || "Study")}</small>
+          </div>
+        </div>
+        <div class="duration">${minutes} min</div>
+      </div>
+    `;
+  }).join("");
+}
+
+// Prevent HTML injection in subject names
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function getModeIcon(mode) {
+    const icons = {
+        "Pomodoro": "🍅",
+        "Long focus": "🎯",
+        "Short break": "☕"
+    };
+
+    return icons[mode] || "⏱️";
+}
+
+// Initial load
+updateDisplay();
+loadDashboard();
+</script>
+</body>
+</html>

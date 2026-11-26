@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus — Leaderboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8f7f4;
+  font-family: 'DM Sans', sans-serif;
+  color: #292923;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 30px 22px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 700;
+}
+
+.logo span {
+  color: #d97757;
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #85837c;
+  font-size: 13px;
+}
+
+.nav a.active {
+  color: #d97757;
+  font-weight: 700;
+}
+
+.heading {
+  margin-bottom: 30px;
+}
+
+.heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.heading p {
+  color: #99958e;
+  font-size: 14px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.filter {
+  border: none;
+  background: white;
+  padding: 11px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: inherit;
+  color: #85837c;
+  font-size: 12px;
+}
+
+.filter.active {
+  background: #d97757;
+  color: white;
+  font-weight: 700;
+}
+
+/* PODIUM */
+
+.podium-card {
+  background: white;
+  border: 1px solid #eeece6;
+  border-radius: 22px;
+  padding: 35px 20px;
+  margin-bottom: 25px;
+}
+
+.podium-title {
+  text-align: center;
+  font-size: 12px;
+  color: #99958e;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 35px;
+}
+
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 15px;
+  max-width: 550px;
+  margin: auto;
+}
+
+.podium-item {
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f2e9df;
+  color: #bd795d;
+  font-weight: 800;
+  font-size: 22px;
+  border: 4px solid #fff;
+}
+
+.first .avatar {
+  width: 85px;
+  height: 85px;
+  background: #f9e8c8;
+  color: #b38338;
+}
+
+.rank-crown {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.podium-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.podium-time {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.podium-block {
+  border-radius: 12px 12px 0 0;
+  padding: 18px 5px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.first .podium-block {
+  height: 115px;
+  background: #f9e9d5;
+  color: #b38338;
+}
+
+.second .podium-block {
+  height: 80px;
+  background: #eeefed;
+  color: #777;
+}
+
+.third .podium-block {
+  height: 60px;
+  background: #f3e6de;
+  color: #b27c5e;
+}
+
+/* RANKING */
+
+.ranking-card {
+  background: white;
+  border: 1px solid #eeece6;
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.ranking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.ranking-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+}
+
+.ranking-header small {
+  color: #999;
+}
+
+.student {
+  display: flex;
+  align-items: center;
+  padding: 16px 10px;
+  border-bottom: 1px solid #f0eee9;
+  gap: 15px;
+}
+
+.student:last-child {
+  border: none;
+}
+
+.student.current {
+  background: #fbf0e9;
+  border-radius: 12px;
+  border-bottom: none;
+  margin: 5px 0;
+}
+
+.position {
+  width: 25px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #999;
+  text-align: center;
+}
+
+.student-avatar {
+  width: 42px;
+  height: 42px;
+  background: #f2e9df;
+  color: #bd795d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.student-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-info strong {
+  font-size: 13px;
+}
+
+.student-info small {
+  display: block;
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+.student-time {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.student-time small {
+  display: block;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.current-tag {
+  font-size: 9px;
+  color: #d97757;
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  margin: 35px 0;
+  color: #aaa;
+  font-size: 12px;
+}
+
+@media(max-width:650px) {
+  header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .nav {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .heading h1 {
+    font-size: 29px;
+  }
+
+  .podium-card {
+    padding: 25px 10px;
+  }
+
+  .podium {
+    gap: 5px;
+  }
+
+  .avatar {
+    width: 52px;
+    height: 52px;
+  }
+
+  .first .avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  .podium-name {
+    font-size: 11px;
+  }
+
+  .ranking-card {
+    padding: 18px 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">focus<span>.</span></div>
+
+  <nav class="nav">
+    <a href="index.html">Dashboard</a>
+    <a href="leaderboard.html" class="active">Leaderboard</a>
+  </nav>
+</header>
+
+<section class="heading">
+  <h1>Study leaderboard.</h1>
+  <p>Consistency creates excellence. See how you rank among other students.</p>
+</section>
+
+<div class="filters">
+  <button class="filter active" data-period="weekly">This week</button>
+  <button class="filter" data-period="monthly">This month</button>
+  <button class="filter" data-period="all">All time</button>
+</div>
+
+<section class="podium-card">
+
+  <div class="podium-title">TOP FOCUS STUDENTS</div>
+
+  <div class="podium" id="podium">
+
+    <div class="empty">Loading rankings...</div>
+
+  </div>
+
+</section>
+
+<section class="ranking-card">
+
+  <div class="ranking-header">
+    <h2>All rankings</h2>
+    <small id="studentCount">Students</small>
+  </div>
+
+  <div id="rankingList">
+    <div class="empty">Loading students...</div>
+  </div>
+
+</section>
+
+<footer>
+  Focus on your progress, not someone else's pace. ✦
+</footer>
+
+</div>
+
+<script>
+
+const API = "http://localhost:3000/api/leaderboard";
+
+let currentPeriod = "weekly";
+let students = [];
+
+// Get current user ID from your login authentication
+const currentUserId = sessionStorage.getItem("userId");
+
+document.querySelectorAll(".filter").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".filter").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    currentPeriod = button.dataset.period;
+
+    loadLeaderboard();
+
+  });
+
+});
+
+// Format seconds into readable time
+function formatTime(seconds) {
+
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+
+  if(hours === 0) return `${minutes} min`;
+
+  return `${hours}h ${minutes}m`;
+
+}
+
+// Get initials
+function initials(name) {
+  return name
+    .split(" ")
+    .map(word => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+// Escape user-provided names
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// Load leaderboard
+async function loadLeaderboard() {
+
+  try {
+
+    const token = sessionStorage.getItem("token");
+
+    const response = await fetch(
+      `${API}?period=${currentPeriod}`,
+      {
+        headers: token
+          ? { Authorization: `Bearer ${token}` }
+          : {}
+      }
+    );
+
+    if(!response.ok) {
+      throw new Error("Unable to load leaderboard");
+    }
+
+    const data = await response.json();
+
+    students = Array.isArray(data) ? data : data.students || [];
+
+    // Sort by focus time
+    students.sort((a, b) =>
+      Number(b.totalSeconds) - Number(a.totalSeconds)
+    );
+
+    renderPodium();
+    renderRanking();
+
+  } catch(error) {
+
+    console.error(error);
+
+    document.getElementById("podium").innerHTML =
+      '<div class="empty">Could not load leaderboard.</div>';
+
+    document.getElementById("rankingList").innerHTML =
+      '<div class="empty">Please check your server connection.</div>';
+
+  }
+
+}
+
+// Top 3 students
+function renderPodium() {
+
+  const podium = document.getElementById("podium");
+
+  if(!students.length) {
+    podium.innerHTML = '<div class="empty">No study data yet.</div>';
+    return;
+  }
+
+  const top = students.slice(0, 3);
+
+  // Display second, first, third
+  const order = [
+    {student: top[1], rank: 2, className: "second"},
+    {student: top[0], rank: 1, className: "first"},
+    {student: top[2], rank: 3, className: "third"}
+  ];
+
+  podium.innerHTML = order.map(item => {
+
+    if(!item.student) {
+      return '<div class="podium-item"></div>';
+    }
+
+    const s = item.student;
+
+    return `
+      <div class="podium-item ${item.className}">
+        <div class="rank-crown">
+          ${item.rank === 1 ? "👑" : item.rank === 2 ? "🥈" : "🥉"}
+        </div>
+
+        <div class="avatar">${initials(escapeHTML(s.name))}</div>
+
+        <div class="podium-name">${escapeHTML(s.name)}</div>
+
+        <div class="podium-time">
+          ${formatTime(Number(s.totalSeconds))}
+        </div>
+
+        <div class="podium-block">${item.rank}</div>
+      </div>
+    `;
+
+  }).join("");
+
+}
+
+// All students
+function renderRanking() {
+
+  const list = document.getElementById("rankingList");
+
+  document.getElementById("studentCount").textContent =
+    `${students.length} students`;
+
+  if(!students.length) {
+    list.innerHTML = '<div class="empty">No students yet.</div>';
+    return;
+  }
+
+  list.innerHTML = students.map((student, index) => {
+
+    const isCurrent =
+      currentUserId && String(student.userId) === String(currentUserId);
+
+    return `
+      <div class="student ${isCurrent ? "current" : ""}">
+
+        <div class="position">${index + 1}</div>
+
+        <div class="student-avatar">
+          ${initials(escapeHTML(student.name))}
+        </div>
+
+        <div class="student-info">
+          <strong>
+            ${escapeHTML(student.name)}
+            ${isCurrent ? '<span class="current-tag">YOU</span>' : ""}
+          </strong>
+          <small>Focus student</small>
+        </div>
+
+        <div class="student-time">
+          ${formatTime(Number(student.totalSeconds))}
+          <small>Total focus time</small>
+        </div>
+
+      </div>
+    `;
+
+  }).join("");
+
+}
+
+// Logout
+
+
+// Initial load
+loadLeaderboard();
+
+</script>
+
+</body>
+</html>
