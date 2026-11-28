@@ -590,6 +590,9 @@ footer {
 <button id="leaderboardBtn" class="leaderboard-btn">
     <span>🏆</span> Leaderboard
 </button>
+<button id="rankBtn" class="leaderboard-btn">
+    <span>🎯</span> Rank
+</button>
 <button id="chat" class="chat-btn">
     <span>💬</span> Chat
 </button>
@@ -695,6 +698,9 @@ footer {
 <script>
 document.getElementById("leaderboardBtn").addEventListener("click", () => {
     window.location.href = "leaderboard.html";
+});
+document.getElementById("rankBtn").addEventListener("click", () => {
+    window.location.href = "rank.html";
 });
 document.getElementById("chat").addEventListener("click", () => {
     window.location.href = "chat.html";
@@ -864,7 +870,7 @@ async function finishSession() {
 
   } catch (error) {
     console.error(error);
-    statusText.textContent =
+    statusText.textContent
       "Could not save session. Check your backend connection.";
   }
 
@@ -893,10 +899,10 @@ async function loadDashboard() {
         const token = sessionStorage.getItem("token");
 
         // Check login
-        if (!token) {
-            window.location.href = "login.html";
-            return;
-        }
+        // if (!token) {
+        //     window.location.href = "login.html";
+        //     return;
+        // }
 
         // Fetch sessions
         const response = await fetch(
