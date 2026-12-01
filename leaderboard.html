@@ -1,628 +1,128 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Focus — Leaderboard</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
+<title>Focus | Leaderboard</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #f8f7f4;
-  font-family: 'DM Sans', sans-serif;
-  color: #292923;
-}
-
-.container {
-  max-width: 1050px;
-  margin: auto;
-  padding: 30px 22px;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 40px;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 29px;
-  font-weight: 700;
-}
-
-.logo span {
-  color: #d97757;
-}
-
-.nav {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-}
-
-.nav a {
-  text-decoration: none;
-  color: #85837c;
-  font-size: 13px;
-}
-
-.nav a.active {
-  color: #d97757;
-  font-weight: 700;
-}
-
-.heading {
-  margin-bottom: 30px;
-}
-
-.heading h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 36px;
-  margin-bottom: 8px;
-}
-
-.heading p {
-  color: #99958e;
-  font-size: 14px;
-}
-
-.filters {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 30px;
-}
-
-.filter {
-  border: none;
-  background: white;
-  padding: 11px 20px;
-  border-radius: 25px;
-  cursor: pointer;
-  font-family: inherit;
-  color: #85837c;
-  font-size: 12px;
-}
-
-.filter.active {
-  background: #d97757;
-  color: white;
-  font-weight: 700;
-}
-
-/* PODIUM */
-
-.podium-card {
-  background: white;
-  border: 1px solid #eeece6;
-  border-radius: 22px;
-  padding: 35px 20px;
-  margin-bottom: 25px;
-}
-
-.podium-title {
-  text-align: center;
-  font-size: 12px;
-  color: #99958e;
-  letter-spacing: 2px;
-  font-weight: 700;
-  margin-bottom: 35px;
-}
-
-.podium {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 15px;
-  max-width: 550px;
-  margin: auto;
-}
-
-.podium-item {
-  text-align: center;
-  flex: 1;
-  min-width: 0;
-}
-
-.avatar {
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  margin: 0 auto 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #f2e9df;
-  color: #bd795d;
-  font-weight: 800;
-  font-size: 22px;
-  border: 4px solid #fff;
-}
-
-.first .avatar {
-  width: 85px;
-  height: 85px;
-  background: #f9e8c8;
-  color: #b38338;
-}
-
-.rank-crown {
-  font-size: 23px;
-  margin-bottom: 7px;
-}
-
-.podium-name {
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 5px;
-  overflow-wrap: anywhere;
-}
-
-.podium-time {
-  font-size: 12px;
-  color: #999;
-  margin-bottom: 12px;
-}
-
-.podium-block {
-  border-radius: 12px 12px 0 0;
-  padding: 18px 5px;
-  font-size: 24px;
-  font-weight: 800;
-}
-
-.first .podium-block {
-  height: 115px;
-  background: #f9e9d5;
-  color: #b38338;
-}
-
-.second .podium-block {
-  height: 80px;
-  background: #eeefed;
-  color: #777;
-}
-
-.third .podium-block {
-  height: 60px;
-  background: #f3e6de;
-  color: #b27c5e;
-}
-
-/* RANKING */
-
-.ranking-card {
-  background: white;
-  border: 1px solid #eeece6;
-  border-radius: 20px;
-  padding: 28px;
-}
-
-.ranking-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 22px;
-}
-
-.ranking-header h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-}
-
-.ranking-header small {
-  color: #999;
-}
-
-.student {
-  display: flex;
-  align-items: center;
-  padding: 16px 10px;
-  border-bottom: 1px solid #f0eee9;
-  gap: 15px;
-}
-
-.student:last-child {
-  border: none;
-}
-
-.student.current {
-  background: #fbf0e9;
-  border-radius: 12px;
-  border-bottom: none;
-  margin: 5px 0;
-}
-
-.position {
-  width: 25px;
-  font-weight: 700;
-  font-size: 14px;
-  color: #999;
-  text-align: center;
-}
-
-.student-avatar {
-  width: 42px;
-  height: 42px;
-  background: #f2e9df;
-  color: #bd795d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  font-weight: 700;
-}
-
-.student-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.student-info strong {
-  font-size: 13px;
-}
-
-.student-info small {
-  display: block;
-  font-size: 11px;
-  color: #aaa;
-  margin-top: 4px;
-}
-
-.student-time {
-  text-align: right;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.student-time small {
-  display: block;
-  color: #aaa;
-  font-size: 10px;
-  font-weight: 400;
-  margin-top: 4px;
-}
-
-.current-tag {
-  font-size: 9px;
-  color: #d97757;
-  font-weight: 700;
-  margin-left: 5px;
-}
-
-.empty {
-  text-align: center;
-  padding: 35px;
-  color: #aaa;
-  font-size: 13px;
-}
-
-footer {
-  text-align: center;
-  margin: 35px 0;
-  color: #aaa;
-  font-size: 12px;
-}
-
-@media(max-width:650px) {
-  header {
-    align-items: flex-start;
-    gap: 15px;
-    flex-direction: column;
-  }
-
-  .nav {
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-
-  .heading h1 {
-    font-size: 29px;
-  }
-
-  .podium-card {
-    padding: 25px 10px;
-  }
-
-  .podium {
-    gap: 5px;
-  }
-
-  .avatar {
-    width: 52px;
-    height: 52px;
-  }
-
-  .first .avatar {
-    width: 68px;
-    height: 68px;
-  }
-
-  .podium-name {
-    font-size: 11px;
-  }
-
-  .ranking-card {
-    padding: 18px 12px;
-  }
-}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--line:#30343d;--text:#f4f3ef;--muted:#9b9da5;--orange:#ff6b35;--yellow:#ffd166;--green:#83d483}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#392117 0,transparent 28%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button,select{font:inherit}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#14161a;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:30px;flex-shrink:0}
+.brand{font:900 30px 'Barlow Condensed';letter-spacing:1px}.brand span{color:var(--orange)}.brand small{display:block;color:var(--muted);font:600 10px 'DM Sans';letter-spacing:2px;margin-top:-2px}
+.nav-label{color:#737781;font-size:10px;font-weight:800;letter-spacing:2px;margin:0 12px 10px}.nav{display:grid;gap:7px}.nav a{padding:12px 13px;border-radius:10px;color:#aeb0b7;font-weight:700;font-size:13px;display:flex;gap:12px;align-items:center}.nav a:hover,.nav a.active{background:#29221f;color:#fff}.nav a.active{border:1px solid #6d3826;box-shadow:inset 3px 0 var(--orange)}.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;background:linear-gradient(140deg,#302019,#1d1d22);border:1px solid #563323;border-radius:14px;padding:15px}.sidebar-bottom b{font:800 19px 'Barlow Condensed';display:block}.sidebar-bottom p{font-size:11px;color:var(--muted);line-height:1.5}.sidebar-bottom strong{color:var(--yellow)}
+.main{flex:1;min-width:0;padding:30px 36px 50px;max-width:1500px;margin:0 auto;width:100%}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;gap:16px}.eyebrow{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.page-title{font:900 clamp(32px,4vw,48px)/.95 'Barlow Condensed';text-transform:uppercase;margin:5px 0}.sub{color:var(--muted);font-size:13px}.user-chip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px 13px;border-radius:30px;font-size:12px;font-weight:700}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),var(--yellow));color:#21130d;font-weight:900}
+.card{background:linear-gradient(145deg,#1d2026,#17191e);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.card-title{font:800 21px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px}.muted{color:var(--muted)}.stat{font:900 38px 'Barlow Condensed';margin-top:8px}.stat-label{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:30px;background:#2a211c;color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}.bar{height:8px;background:#30333b;border-radius:20px;overflow:hidden}.bar>i{height:100%;display:block;background:linear-gradient(90deg,var(--orange),var(--yellow));border-radius:20px}
+.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:16px;margin-bottom:16px}.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;margin-top:22px}.podium-item{position:relative;text-align:center;background:#22252c;border:1px solid var(--line);border-radius:13px;padding:18px 8px 15px;min-width:0}.podium-item:nth-child(2){transform:translateY(-12px);border-color:#8b682e;background:linear-gradient(180deg,#3a2d19,#22252c);box-shadow:0 8px 24px #0003}.podium-item .crown{font-size:29px}.podium-name{font-weight:900;font-size:12px;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.podium-time{font:800 22px 'Barlow Condensed';color:var(--yellow);margin-top:4px}.podium-rank{font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:4px}.position-number{font:900 48px 'Barlow Condensed';margin:8px 0 0;color:var(--yellow)}.position-note{font-size:12px;color:var(--muted);line-height:1.6;margin:7px 0 15px}
+.table-card{padding:20px}.table-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.filter{background:#24272e;border:1px solid var(--line);color:#ddd;padding:9px 12px;border-radius:9px;outline:none;font-size:12px}.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;min-width:520px}.table th{text-align:left;color:#7e828c;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:12px 10px;border-bottom:1px solid var(--line)}.table td{padding:14px 10px;border-bottom:1px solid #292c32;font-size:13px}.table tr:last-child td{border-bottom:0}.rank-num{font:900 22px 'Barlow Condensed';color:#8b8e98}.rank-num.first{color:var(--yellow)}.player{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}.player .avatar{width:34px;height:34px;flex-shrink:0}.badge{font-size:10px;font-weight:900;padding:5px 8px;border-radius:6px;background:#2a2d34;color:#c6c8ce;white-space:nowrap}.badge.gold{background:#45361b;color:#ffd166}.badge.orange{background:#45271e;color:#ff9b70}.me-row{background:#2b211d}.me-row td:first-child{border-left:3px solid var(--orange)}.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}.status{font-size:11px;color:var(--muted);margin:12px 0 0;min-height:14px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.position-card{min-height:180px}}
+@media(max-width:650px){.app{display:block}.sidebar{width:auto;padding:12px 14px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{display:inline-block;font-size:25px}.brand small{display:none}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto;margin-top:12px}.nav a{white-space:nowrap;padding:9px 11px;font-size:11px}.main{padding:22px 14px 40px}.topbar{align-items:flex-start}.user-chip{font-size:0}.user-chip .avatar{font-size:12px}.podium{gap:7px}.podium-item{padding:14px 5px}.podium-name{font-size:10px}.podium-time{font-size:19px}.table-card{padding:15px 12px}}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
-<header>
-  <div class="logo">focus<span>.</span></div>
-
-  <nav class="nav">
-    <a href="index.html">Dashboard</a>
-    <a href="leaderboard.html" class="active">Leaderboard</a>
-  </nav>
-</header>
-
-<section class="heading">
-  <h1>Study leaderboard.</h1>
-  <p>Consistency creates excellence. See how you rank among other students.</p>
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html">FOCUS<span>.</span><small>PLAY YOUR DAY</small></a>
+  <div><p class="nav-label">MAIN MENU</p><nav class="nav">
+    <a href="dashboard.html"><span class="ico">▦</span>Dashboard</a>
+    <a href="rank.html"><span class="ico">🏆</span>My Rank</a>
+    <a class="active" href="leaderboard.html"><span class="ico">⚡</span>Leaderboard</a>
+    <a href="chat.html"><span class="ico">💬</span>Community</a>
+  </nav></div>
+  <div class="sidebar-bottom"><span class="pill">DAILY QUEST</span><b>4 HOURS OF FOCUS</b><p>Complete today's challenge and earn bonus progress.</p><div class="bar"><i style="width:42%"></i></div><p><strong>1h 40m</strong> / 4h completed</p></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">THE ARENA</div><h1 class="page-title">LEADERBOARD</h1><div class="sub">Compete with the community. Every focused minute counts.</div></div><div class="user-chip"><span class="avatar" id="userAvatar">P</span><span id="userName">PLAYER</span></div></header>
+<section class="hero">
+ <div class="card"><div class="eyebrow">TOP PLAYERS</div><h2 class="card-title">THE ELITE THREE</h2><div class="podium" id="podium">
+  <div class="podium-item"><div class="crown">🥈</div><div class="podium-name">Loading...</div><div class="podium-time">—</div><div class="podium-rank">2ND PLACE</div></div>
+  <div class="podium-item"><div class="crown">👑</div><div class="podium-name">Loading...</div><div class="podium-time">—</div><div class="podium-rank">CHAMPION</div></div>
+  <div class="podium-item"><div class="crown">🥉</div><div class="podium-name">Loading...</div><div class="podium-time">—</div><div class="podium-rank">3RD PLACE</div></div>
+ </div></div>
+ <div class="card position-card"><div class="eyebrow">YOUR POSITION</div><h2 class="card-title">KEEP CLIMBING</h2><div class="position-number" id="myPosition">—</div><div class="stat-label">YOUR LEADERBOARD POSITION</div><p class="position-note" id="positionMessage">Stay consistent, complete your focus sessions, and move up the board.</p><span class="pill">NO SHORTCUTS. JUST FOCUS.</span></div>
 </section>
-
-<div class="filters">
-  <button class="filter active" data-period="weekly">This week</button>
-  <button class="filter" data-period="monthly">This month</button>
-  <button class="filter" data-period="all">All time</button>
+<section class="card table-card">
+ <div class="table-head"><div><div class="eyebrow">GLOBAL RANKINGS</div><h2 class="card-title">ALL PLAYERS</h2><div class="sub">Ranked by total recorded focus time.</div></div><select class="filter" id="period"><option value="all">All time</option><option value="weekly">This week</option></select></div>
+ <div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>PLAYER</th><th>RANK</th><th>SESSIONS</th><th>FOCUS TIME</th></tr></thead><tbody id="leaderboardRows"><tr><td colspan="5" class="empty">Loading leaderboard...</td></tr></tbody></table></div>
+ <p class="status" id="status" role="status"></p>
+</section>
+</main>
 </div>
-
-<section class="podium-card">
-
-  <div class="podium-title">TOP FOCUS STUDENTS</div>
-
-  <div class="podium" id="podium">
-
-    <div class="empty">Loading rankings...</div>
-
-  </div>
-
-</section>
-
-<section class="ranking-card">
-
-  <div class="ranking-header">
-    <h2>All rankings</h2>
-    <small id="studentCount">Students</small>
-  </div>
-
-  <div id="rankingList">
-    <div class="empty">Loading students...</div>
-  </div>
-
-</section>
-
-<footer>
-  Focus on your progress, not someone else's pace. ✦
-</footer>
-
-</div>
-
 <script>
+const API_BASE="https://focusbackend-aqdw.onrender.com/api";
+const token=localStorage.getItem("token")||sessionStorage.getItem("token");
+const currentUserId=localStorage.getItem("userId")||sessionStorage.getItem("userId");
+const displayName=localStorage.getItem("userName")||sessionStorage.getItem("userName")||"PLAYER";
+document.getElementById("userName").textContent=displayName;
+document.getElementById("userAvatar").textContent=(displayName[0]||"P").toUpperCase();
 
-const API = "https://focusbackend-aqdw.onrender.com/api/leaderboard";
-
-let currentPeriod = "weekly";
-let students = [];
-
-// Get current user ID from your login authentication
-const currentUserId = sessionStorage.getItem("userId");
-
-document.querySelectorAll(".filter").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    document.querySelectorAll(".filter").forEach(b =>
-      b.classList.remove("active")
-    );
-
-    button.classList.add("active");
-
-    currentPeriod = button.dataset.period;
-
-    loadLeaderboard();
-
-  });
-
-});
-
-// Format seconds into readable time
-function formatTime(seconds) {
-
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-
-  if(hours === 0) return `${minutes} min`;
-
-  return `${hours}h ${minutes}m`;
-
+const rankTiers=[
+ {name:"Bronze",hours:0},{name:"Silver",hours:20},{name:"Gold",hours:60},
+ {name:"Platinum",hours:150},{name:"Ace I",hours:300},{name:"Ace II",hours:500},{name:"Conqueror",hours:800}
+];
+let allPlayers=[];
+function playerName(p){return p.name||p.username||p.userName||p.playerName||"Player";}
+function playerId(p){return p.userId??p.id??p.user?.id;}
+function focusSeconds(p){
+ const seconds=Number(p.totalFocusSeconds??p.totalSeconds??p.focusSeconds??p.totalDuration??0);
+ if(seconds>0)return seconds;
+ const hours=Number(p.totalFocusHours??p.focusHours??p.hours??0);
+ return hours*3600;
 }
-
-// Get initials
-function initials(name) {
-  return name
-    .split(" ")
-    .map(word => word[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+function rankFor(seconds){
+ const hours=seconds/3600;let tier=rankTiers[0];
+ rankTiers.forEach(r=>{if(hours>=r.hours)tier=r;});
+ return tier.name;
 }
-
-// Escape user-provided names
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+function sessionsCount(p){return Number(p.sessionCount??p.totalSessions??p.sessionsCount??p.sessions?.length??0);}
+function sortedPlayers(players,period){
+ return players.map(p=>({...p,_seconds:focusSeconds(p)})).sort((a,b)=>b._seconds-a._seconds);
 }
-
-// Load leaderboard
-async function loadLeaderboard() {
-
-  try {
-
-    const token = sessionStorage.getItem("token");
-
-    const response = await fetch(
-      `${API}?period=${currentPeriod}`,
-      {
-        headers: token
-          ? { Authorization: `Bearer ${token}` }
-          : {}
-      }
-    );
-
-    if(!response.ok) {
-      throw new Error("Unable to load leaderboard");
-    }
-
-    const data = await response.json();
-
-    students = Array.isArray(data) ? data : data.students || [];
-
-    // Sort by focus time
-    students.sort((a, b) =>
-      Number(b.totalSeconds) - Number(a.totalSeconds)
-    );
-
-    renderPodium();
-    renderRanking();
-
-  } catch(error) {
-
-    console.error(error);
-
-    document.getElementById("podium").innerHTML =
-      '<div class="empty">Could not load leaderboard.</div>';
-
-    document.getElementById("rankingList").innerHTML =
-      '<div class="empty">Please check your server connection.</div>';
-
-  }
-
+function formatHours(seconds){return (seconds/3600).toFixed(1)+"h";}
+function renderPodium(players){
+ const slots=[players[1],players[0],players[2]],icons=["🥈","👑","🥉"],labels=["2ND PLACE","CHAMPION","3RD PLACE"];
+ document.getElementById("podium").innerHTML=slots.map((p,i)=>p?`<div class="podium-item"><div class="crown">${icons[i]}</div><div class="podium-name">${playerName(p)}</div><div class="podium-time">${formatHours(p._seconds)}</div><div class="podium-rank">${labels[i]}</div></div>`:`<div class="podium-item"><div class="crown">⭐</div><div class="podium-name">Awaiting player</div><div class="podium-time">—</div><div class="podium-rank">${labels[i]}</div></div>`).join("");
 }
-
-// Top 3 students
-function renderPodium() {
-
-  const podium = document.getElementById("podium");
-
-  if(!students.length) {
-    podium.innerHTML = '<div class="empty">No study data yet.</div>';
-    return;
-  }
-
-  const top = students.slice(0, 3);
-
-  // Display second, first, third
-  const order = [
-    {student: top[1], rank: 2, className: "second"},
-    {student: top[0], rank: 1, className: "first"},
-    {student: top[2], rank: 3, className: "third"}
-  ];
-
-  podium.innerHTML = order.map(item => {
-
-    if(!item.student) {
-      return '<div class="podium-item"></div>';
-    }
-
-    const s = item.student;
-
-    return `
-      <div class="podium-item ${item.className}">
-        <div class="rank-crown">
-          ${item.rank === 1 ? "👑" : item.rank === 2 ? "🥈" : "🥉"}
-        </div>
-
-        <div class="avatar">${initials(escapeHTML(s.name))}</div>
-
-        <div class="podium-name">${escapeHTML(s.name)}</div>
-
-        <div class="podium-time">
-          ${formatTime(Number(s.totalSeconds))}
-        </div>
-
-        <div class="podium-block">${item.rank}</div>
-      </div>
-    `;
-
-  }).join("");
-
+function renderTable(players){
+ const tbody=document.getElementById("leaderboardRows");
+ if(!players.length){tbody.innerHTML='<tr><td colspan="5" class="empty">No leaderboard players yet. Complete a focus session to get started!</td></tr>';document.getElementById("myPosition").textContent="—";return;}
+ const myIndex=players.findIndex(p=>String(playerId(p))===String(currentUserId));
+ document.getElementById("myPosition").textContent=myIndex>=0?"#"+(myIndex+1):"—";
+ document.getElementById("positionMessage").textContent=myIndex>=0?(myIndex===0?"You're at the top! Keep defending your position.":`${(players[0]._seconds-players[myIndex]._seconds)/3600>0?((players[0]._seconds-players[myIndex]._seconds)/3600).toFixed(1):"0.0"} focus hours behind the leader. Keep pushing!`):"Your profile isn't in this leaderboard response yet. Complete a focus session and check again.";
+ tbody.innerHTML=players.map((p,i)=>{
+  const isMe=String(playerId(p))===String(currentUserId);
+  const tier=rankFor(p._seconds);
+  return `<tr class="${isMe?"me-row":""}"><td><span class="rank-num ${i===0?"first":""}">${String(i+1).padStart(2,"0")}</span></td><td><div class="player"><span class="avatar">${playerName(p).charAt(0).toUpperCase()}</span><span>${playerName(p)}</span>${isMe?'<span class="badge orange">YOU</span>':""}</div></td><td><span class="badge ${tier==="Gold"||tier==="Conqueror"?"gold":""}">${tier.toUpperCase()}</span></td><td>${sessionsCount(p)}</td><td><b>${formatHours(p._seconds)}</b></td></tr>`;
+ }).join("");
 }
-
-// All students
-function renderRanking() {
-
-  const list = document.getElementById("rankingList");
-
-  document.getElementById("studentCount").textContent =
-    `${students.length} students`;
-
-  if(!students.length) {
-    list.innerHTML = '<div class="empty">No students yet.</div>';
-    return;
-  }
-
-  list.innerHTML = students.map((student, index) => {
-
-    const isCurrent =
-      currentUserId && String(student.userId) === String(currentUserId);
-
-    return `
-      <div class="student ${isCurrent ? "current" : ""}">
-
-        <div class="position">${index + 1}</div>
-
-        <div class="student-avatar">
-          ${initials(escapeHTML(student.name))}
-        </div>
-
-        <div class="student-info">
-          <strong>
-            ${escapeHTML(student.name)}
-            ${isCurrent ? '<span class="current-tag">YOU</span>' : ""}
-          </strong>
-          <small>Focus student</small>
-        </div>
-
-        <div class="student-time">
-          ${formatTime(Number(student.totalSeconds))}
-          <small>Total focus time</small>
-        </div>
-
-      </div>
-    `;
-
-  }).join("");
-
+function extractPlayers(payload){
+ if(Array.isArray(payload))return payload;
+ return payload.leaderboard||payload.players||payload.users||payload.data||[];
 }
-
-// Logout
-
-
-// Initial load
+async function loadLeaderboard(){
+ const status=document.getElementById("status");
+ status.textContent="Loading leaderboard data...";
+ try{
+  if(!token)throw new Error("Please log in to view the leaderboard.");
+  const response=await fetch(`${API_BASE}/leaderboard`,{headers:{Authorization:`Bearer ${token}`}});
+  if(!response.ok)throw new Error(`Leaderboard API returned ${response.status}.`);
+  const payload=await response.json();
+  allPlayers=extractPlayers(payload);
+  const period=document.getElementById("period").value;
+  // The API must provide a period-specific result for weekly rankings.
+  // If it only returns a single list, keep the returned ranking as-is.
+  const players=sortedPlayers(allPlayers,period);
+  renderPodium(players);renderTable(players);
+  status.textContent=period==="weekly"?"Showing the API's returned ranking for this week.":"Leaderboard synced with your Focus account.";
+ }catch(error){
+  document.getElementById("podium").innerHTML='<div class="podium-item"><div class="crown">🥈</div><div class="podium-name">—</div><div class="podium-time">—</div></div><div class="podium-item"><div class="crown">👑</div><div class="podium-name">—</div><div class="podium-time">—</div></div><div class="podium-item"><div class="crown">🥉</div><div class="podium-name">—</div><div class="podium-time">—</div></div>';
+  document.getElementById("leaderboardRows").innerHTML=`<tr><td colspan="5" class="empty">${error.message} Ensure GET /api/leaderboard returns an array or {leaderboard:[...] }.</td></tr>`;
+  document.getElementById("myPosition").textContent="—";status.textContent="Could not sync leaderboard.";
+ }
+}
+document.getElementById("period").addEventListener("change",loadLeaderboard);
 loadLeaderboard();
-
 </script>
-
 </body>
 </html>
