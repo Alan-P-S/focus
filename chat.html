@@ -1,877 +1,162 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Focus Community</title>
-
+<title>Focus | Community Chat</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
-    background: #faf9fd;
-    color: #292638;
-}
-
-/* HEADER */
-
-.main-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 5%;
-    background: white;
-    border-bottom: 1px solid #eeeaf5;
-    gap: 20px;
-}
-
-.brand {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: 750;
-    letter-spacing: -1.5px;
-}
-
-.logo span {
-    color: #806bff;
-}
-
-.tagline {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: #9994a8;
-    font-weight: 600;
-}
-
-.nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.nav a {
-    text-decoration: none;
-    color: #858092;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 10px 14px;
-    border-radius: 9px;
-    transition: 0.2s;
-}
-
-.nav a:hover,
-.nav a.active {
-    background: #f0edff;
-    color: #705bd6;
-}
-
-.nav a:last-child {
-    color: #d65b5b;
-}
-
-.nav a:last-child:hover {
-    background: #fff1f1;
-}
-
-/* PAGE */
-
-.chat-page {
-    max-width: 1050px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
-.chat-container {
-    background: white;
-    border: 1px solid #eeeaf5;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 8px 35px rgba(40, 30, 80, 0.04);
-}
-
-/* CHAT HEADER */
-
-.chat-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 22px 25px;
-    border-bottom: 1px solid #f0edf5;
-}
-
-.chat-heading {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.community-avatar {
-    width: 45px;
-    height: 45px;
-    display: grid;
-    place-items: center;
-    border-radius: 13px;
-    background: #eeeaff;
-    color: #7865e8;
-    font-size: 23px;
-}
-
-.chat-heading h2 {
-    font-size: 17px;
-    font-weight: 700;
-}
-
-.chat-heading p {
-    font-size: 12px;
-    color: #9994a8;
-    margin-top: 5px;
-}
-
-.online-status {
-    font-size: 12px;
-    color: #888397;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    background: #55bd8b;
-    border-radius: 50%;
-}
-
-/* WELCOME */
-
-.chat-welcome {
-    text-align: center;
-    padding: 23px 20px;
-    background: #faf9ff;
-    border-bottom: 1px solid #f0edf5;
-}
-
-.chat-welcome .welcome-icon {
-    color: #806bff;
-    font-size: 20px;
-}
-
-.chat-welcome h3 {
-    font-size: 14px;
-    margin: 7px 0;
-}
-
-.chat-welcome p {
-    font-size: 12px;
-    color: #9994a8;
-    line-height: 1.6;
-}
-
-/* MESSAGES */
-/* MESSAGE CONTAINER */
-.messages {
-    height: 460px;
-    overflow-y: auto;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    scroll-behavior: smooth;
-}
-
-/* EACH MESSAGE */
-.message {
-    display: flex;
-    width: fit-content;
-    max-width: 75%;
-    margin: 0;
-}
-
-/* YOUR MESSAGE - RIGHT */
-.message.own {
-    align-self: flex-end;
-}
-
-/* OTHER USERS - LEFT */
-.message.other {
-    align-self: flex-start;
-}
-
-/* MESSAGE CONTENT */
-.message-content {
-    display: flex;
-    flex-direction: column;
-    max-width: 100%;
-}
-
-.message.own .message-content {
-    align-items: flex-end;
-}
-
-.message.other .message-content {
-    align-items: flex-start;
-}
-
-/* BUBBLE */
-.message-bubble {
-    padding: 12px 16px;
-    border-radius: 18px;
-    font-size: 14px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.message.own .message-bubble {
-    background: #8875e8;
-    color: white;
-    border-bottom-right-radius: 5px;
-}
-
-.message.other .message-bubble {
-    background: #f0eef8;
-    color: #333;
-    border-bottom-left-radius: 5px;
-}
-
-.message-info {
-    font-size: 11px;
-    color: #999;
-    margin-top: 5px;
-    padding: 0 5px;
-}
-
-/* MOBILE */
-@media (max-width: 650px) {
-    .messages {
-        padding: 16px 12px;
-    }
-
-    .message {
-        max-width: 85%;
-    }
-}
-/* COMPOSER */
-
-.message-form {
-    display: flex;
-    gap: 12px;
-    padding: 18px 22px;
-    border-top: 1px solid #f0edf5;
-}
-
-.message-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 14px 16px;
-    border: 1px solid #e9e5f0;
-    border-radius: 11px;
-    background: #faf9fd;
-    outline: none;
-    font-size: 13px;
-    color: #292638;
-}
-
-.message-form input:focus {
-    border-color: #9b8cff;
-    background: white;
-}
-
-.message-form button {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 0 22px;
-    border: none;
-    border-radius: 11px;
-    background: #7968e9;
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.message-form button:hover {
-    background: #6553d3;
-}
-
-.message-form button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.chat-footer {
-    display: flex;
-    justify-content: space-between;
-    padding: 0 23px 16px;
-    color: #aaa5b5;
-    font-size: 11px;
-}
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-    .main-header {
-        flex-wrap: wrap;
-    }
-
-    .nav {
-        width: 100%;
-        justify-content: space-between;
-        border-top: 1px solid #f0edf5;
-        padding-top: 10px;
-    }
-
-    .nav a {
-        padding: 8px;
-        font-size: 11px;
-    }
-
-    .chat-page {
-        margin: 15px auto;
-        padding: 0 10px;
-    }
-
-    .chat-header {
-        padding: 16px;
-    }
-
-    .chat-heading h2 {
-        font-size: 15px;
-    }
-
-    .online-status {
-        font-size: 10px;
-    }
-
-    .messages {
-        height: 55vh;
-        padding: 16px 12px;
-    }
-
-    .message {
-        max-width: 92%;
-    }
-
-    .message-form {
-        padding: 12px;
-        gap: 8px;
-    }
-
-    .message-form input {
-        padding: 12px;
-    }
-
-    .message-form button {
-        padding: 0 14px;
-    }
-}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--line:#30343d;--text:#f4f3ef;--muted:#9b9da5;--orange:#ff6b35;--yellow:#ffd166;--green:#83d483}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#392117 0,transparent 28%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button,textarea{font:inherit}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#14161a;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:30px;flex-shrink:0}
+.brand{font:900 30px 'Barlow Condensed';letter-spacing:1px}.brand span{color:var(--orange)}.brand small{display:block;color:var(--muted);font:600 10px 'DM Sans';letter-spacing:2px;margin-top:-2px}
+.nav-label{color:#737781;font-size:10px;font-weight:800;letter-spacing:2px;margin:0 12px 10px}.nav{display:grid;gap:7px}.nav a{padding:12px 13px;border-radius:10px;color:#aeb0b7;font-weight:700;font-size:13px;display:flex;gap:12px;align-items:center}.nav a:hover,.nav a.active{background:#29221f;color:#fff}.nav a.active{border:1px solid #6d3826;box-shadow:inset 3px 0 var(--orange)}.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;background:linear-gradient(140deg,#302019,#1d1d22);border:1px solid #563323;border-radius:14px;padding:15px}.sidebar-bottom b{font:800 19px 'Barlow Condensed';display:block}.sidebar-bottom p{font-size:11px;color:var(--muted);line-height:1.5}.sidebar-bottom strong{color:var(--yellow)}
+.main{flex:1;min-width:0;padding:30px 36px 34px;max-width:1500px;margin:0 auto;width:100%;display:flex;flex-direction:column}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:16px}.eyebrow{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.page-title{font:900 clamp(32px,4vw,48px)/.95 'Barlow Condensed';text-transform:uppercase;margin:5px 0}.sub{color:var(--muted);font-size:13px}.user-chip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px 13px;border-radius:30px;font-size:12px;font-weight:700}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),var(--yellow));color:#21130d;font-weight:900}
+.chat-shell{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;flex:1;min-height:560px}.chat-panel{background:linear-gradient(145deg,#1d2026,#17191e);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}.chat-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1b1d23}.room-title{font:800 21px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px}.room-meta{font-size:11px;color:var(--muted);margin-top:3px}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 10px #83d48388;margin-right:6px}.chat-status{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--green);text-transform:uppercase}
+.messages{padding:20px;display:flex;flex-direction:column;gap:13px;overflow-y:auto;flex:1;min-height:300px}.day-divider{text-align:center;color:#777b85;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:4px 0 8px}.message{display:flex;gap:9px;max-width:min(78%,620px);align-items:flex-end}.message.own{align-self:flex-end;flex-direction:row-reverse}.message-avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:#343740;color:#f5c18c;font-size:11px;font-weight:900}.message.own .message-avatar{background:linear-gradient(135deg,var(--orange),var(--yellow));color:#24140c}.bubble-wrap{min-width:0}.sender{font-size:10px;color:var(--muted);font-weight:800;margin:0 0 5px 2px}.message.own .sender{text-align:right;margin-right:2px}.bubble{background:#292c34;border:1px solid #383c46;border-radius:4px 13px 13px 13px;padding:10px 13px;color:#e9e9e9;font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}.message.own .bubble{background:linear-gradient(135deg,#703a26,#53301f);border-color:#8c4b2c;border-radius:13px 4px 13px 13px}.time{font-size:9px;color:#777b85;margin:5px 3px 0}.message.own .time{text-align:right}.empty-state{margin:auto;text-align:center;color:var(--muted);max-width:280px}.empty-icon{font-size:36px;margin-bottom:10px}.empty-state b{display:block;color:#e9e9e9;font:800 22px 'Barlow Condensed';margin-bottom:5px}.composer{padding:14px 16px;border-top:1px solid var(--line);background:#181a20}.composer-row{display:flex;gap:10px;align-items:flex-end}.composer textarea{resize:none;min-height:45px;max-height:120px;flex:1;background:#252830;border:1px solid #3a3e48;border-radius:11px;padding:12px 14px;color:var(--text);outline:none;font-size:13px;line-height:1.4}.composer textarea:focus{border-color:#a65330;box-shadow:0 0 0 3px #ff6b3515}.composer textarea::placeholder{color:#777b85}.send-btn{height:45px;min-width:50px;border:0;border-radius:11px;background:linear-gradient(100deg,var(--orange),#ff9b42);color:#20120b;font-size:18px;font-weight:900;cursor:pointer}.send-btn:disabled{opacity:.45;cursor:not-allowed}.composer-hint{font-size:10px;color:#777b85;margin:8px 2px 0;display:flex;justify-content:space-between;gap:10px}
+.side-card{background:linear-gradient(145deg,#1d2026,#17191e);border:1px solid var(--line);border-radius:16px;padding:18px;height:max-content}.side-card+.side-card{margin-top:14px}.side-title{font:800 20px 'Barlow Condensed';text-transform:uppercase;margin:0 0 10px}.guideline{display:flex;gap:9px;margin:13px 0;color:#b8bac1;font-size:11px;line-height:1.5}.guideline span{color:var(--orange);font-weight:900}.tip-box{background:#2b211d;border:1px solid #5a3525;border-radius:11px;padding:12px;margin-top:14px}.tip-box b{font:800 17px 'Barlow Condensed';color:var(--yellow)}.tip-box p{font-size:11px;color:#c0a99e;line-height:1.5;margin:4px 0 0}.notice{font-size:11px;color:var(--muted);margin-top:9px;min-height:14px}
+@media(max-width:900px){.chat-shell{grid-template-columns:1fr}.chat-aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-card+.side-card{margin-top:0}.chat-panel{min-height:570px}}
+@media(max-width:650px){.app{display:block}.sidebar{width:auto;padding:12px 14px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{display:inline-block;font-size:25px}.brand small{display:none}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto;margin-top:12px}.nav a{white-space:nowrap;padding:9px 11px;font-size:11px}.main{padding:22px 12px 25px}.topbar{align-items:flex-start;margin-bottom:18px}.user-chip{font-size:0}.user-chip .avatar{font-size:12px}.chat-shell{min-height:0}.chat-panel{min-height:calc(100vh - 215px)}.chat-head{padding:14px}.messages{padding:14px 10px}.message{max-width:92%}.chat-aside{grid-template-columns:1fr}.chat-aside .side-card:nth-child(2){display:none}.composer{padding:11px}.composer-hint{font-size:9px}}
 </style>
 </head>
-
 <body>
-
-<!-- HEADER -->
-
-<header class="main-header">
-
-    <div class="brand">
-        <div class="logo">focus<span>.</span></div>
-        <div class="tagline">STUDY WITH INTENTION</div>
-    </div>
-
-    <nav class="nav">
-        <a href="index.html">Dashboard</a>
-        <a href="leaderboard.html">Leaderboard</a>
-        <a href="chat.html" class="active">Community</a>
-        <a href="#" id="logout">Logout</a>
-    </nav>
-
-</header>
-
-
-<!-- CHAT PAGE -->
-
-<main class="chat-page">
-
-    <section class="chat-container">
-
-        <div class="chat-header">
-
-            <div class="chat-heading">
-
-                <div class="community-avatar">✦</div>
-
-                <div>
-                    <h2>Study Community</h2>
-                    <p>Connect, learn and grow together</p>
-                </div>
-
-            </div>
-
-            <div class="online-status">
-                <span class="status-dot"></span>
-                Group discussion
-            </div>
-
-        </div>
-
-
-        <div class="chat-welcome">
-
-            <div class="welcome-icon">✦</div>
-
-            <h3>Welcome to Focus Community</h3>
-
-            <p>
-                Ask questions, share knowledge and motivate
-                other students on their learning journey.
-            </p>
-
-        </div>
-
-
-        <!-- MESSAGES -->
-
-        <div id="messages" class="messages">
-
-            <div class="loading-message">
-                Loading conversations...
-            </div>
-
-        </div>
-
-
-        <!-- MESSAGE INPUT -->
-
-        <form id="messageForm" class="message-form">
-
-            <input
-                type="text"
-                id="messageInput"
-                placeholder="Share something with the community..."
-                maxlength="1000"
-                autocomplete="off"
-                required
-            >
-
-            <button type="submit" id="sendBtn">
-                <span>Send</span>
-                <span>➤</span>
-            </button>
-
-        </form>
-
-
-        <div class="chat-footer">
-            <span>Be respectful. Help others learn.</span>
-            <span id="charCount">0 / 1000</span>
-        </div>
-
-    </section>
-
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html">FOCUS<span>.</span><small>PLAY YOUR DAY</small></a>
+  <div><p class="nav-label">MAIN MENU</p><nav class="nav">
+    <a href="dashboard.html"><span class="ico">▦</span>Dashboard</a>
+    <a href="rank.html"><span class="ico">🏆</span>My Rank</a>
+    <a href="leaderboard.html"><span class="ico">⚡</span>Leaderboard</a>
+    <a class="active" href="chat.html"><span class="ico">💬</span>Community</a>
+  </nav></div>
+  <div class="sidebar-bottom"><span style="color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:1px">DAILY QUEST</span><b>4 HOURS OF FOCUS</b><p>Complete today's challenge and earn bonus progress.</p><div style="height:8px;background:#30333b;border-radius:20px;overflow:hidden"><i style="display:block;width:42%;height:100%;background:linear-gradient(90deg,var(--orange),var(--yellow))"></i></div><p><strong style="color:var(--yellow)">1h 40m</strong> / 4h completed</p></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">FOCUS COMMUNITY</div><h1 class="page-title">SQUAD CHAT</h1><div class="sub">Share progress, ask questions, and keep each other moving.</div></div><div class="user-chip"><span class="avatar" id="userAvatar">P</span><span id="userName">PLAYER</span></div></header>
+<div class="chat-shell">
+<section class="chat-panel">
+ <div class="chat-head"><div><div class="room-title"># general-chat</div><div class="room-meta">One community. One mission: get better every day.</div></div><div class="chat-status"><span class="live-dot"></span>COMMUNITY</div></div>
+ <div class="messages" id="messages"><div class="empty-state"><div class="empty-icon">💬</div><b>Loading the squad...</b><span>Getting the latest messages.</span></div></div>
+ <form class="composer" id="messageForm"><div class="composer-row"><textarea id="messageInput" maxlength="1000" rows="1" placeholder="Send a message to your squad..." required></textarea><button class="send-btn" id="sendButton" type="submit" aria-label="Send message">➤</button></div><div class="composer-hint"><span>Enter to send · Shift + Enter for a new line</span><span id="charCount">0 / 1000</span></div><div class="notice" id="notice" role="status"></div></form>
+</section>
+<aside class="chat-aside">
+ <div class="side-card"><div class="eyebrow">SQUAD RULES</div><h2 class="side-title">KEEP IT SOLID</h2><div class="guideline"><span>01</span><div>Be respectful. Everyone is working toward their own goals.</div></div><div class="guideline"><span>02</span><div>Share useful tips, resources, and study wins.</div></div><div class="guideline"><span>03</span><div>No spam, harassment, or unrelated promotions.</div></div></div>
+ <div class="side-card"><div class="eyebrow">A QUICK REMINDER</div><h2 class="side-title">LOCK IN.</h2><p class="muted" style="font-size:12px;line-height:1.7">You don't need to win every day. Just show up, complete one session, and build from there.</p><div class="tip-box"><b>SMALL WINS STACK UP.</b><p>Celebrate progress, encourage your squad, and get back to the mission.</p></div></div>
+</aside>
+</div>
 </main>
-
-
+</div>
 <script>
-
-// ====================================
-// CONFIGURATION
-// ====================================
-
-const API_URL = "https://focusbackend-aqdw.onrender.com/api/chat";
-
-const token = sessionStorage.getItem("token");
-const currentUserId = Number(sessionStorage.getItem("userId"));
-
-const messagesContainer = document.getElementById("messages");
-const messageForm = document.getElementById("messageForm");
-const messageInput = document.getElementById("messageInput");
-const sendBtn = document.getElementById("sendBtn");
-const charCount = document.getElementById("charCount");
-
-let lastMessageId = 0;
-let isLoading = false;
+const API_BASE = "https://focusbackend-aqdw.onrender.com/api";
+const token = localStorage.getItem("token") || sessionStorage.getItem("token");
+const currentUserId = localStorage.getItem("userId") || sessionStorage.getItem("userId");
+const currentUserName = localStorage.getItem("userName") || sessionStorage.getItem("userName") || "PLAYER";
+const messagesEl = document.getElementById("messages");
+const input = document.getElementById("messageInput");
+const form = document.getElementById("messageForm");
+const sendButton = document.getElementById("sendButton");
+const notice = document.getElementById("notice");
+let newestMessageId = 0;
 let firstLoad = true;
+let sending = false;
 
+document.getElementById("userName").textContent = currentUserName;
+document.getElementById("userAvatar").textContent = (currentUserName[0] || "P").toUpperCase();
 
-// ====================================
-// AUTHENTICATION
-// ====================================
-
-if (!token) {
-    window.location.href = "login.html";
+function escapeText(value){return String(value ?? "");}
+function timeLabel(value){
+ const d = new Date(value);
+ if(Number.isNaN(d.getTime())) return "";
+ return d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
 }
-
-function getHeaders() {
-    return {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-    };
+function makeMessage(message){
+ const own = Number(message.userId) === Number(currentUserId);
+ const senderName = message.sender?.name || message.user?.name || message.name || (own ? currentUserName : "Squad member");
+ const wrapper = document.createElement("div");
+ wrapper.className = "message" + (own ? " own" : "");
+ const avatar = document.createElement("div");
+ avatar.className = "message-avatar";
+ avatar.textContent = (senderName[0] || "P").toUpperCase();
+ const content = document.createElement("div");
+ content.className = "bubble-wrap";
+ const sender = document.createElement("div");
+ sender.className = "sender";
+ sender.textContent = own ? "YOU" : senderName;
+ const bubble = document.createElement("div");
+ bubble.className = "bubble";
+ bubble.textContent = escapeText(message.content);
+ const time = document.createElement("div");
+ time.className = "time";
+ time.textContent = timeLabel(message.createdAt || message.updatedAt);
+ content.append(sender,bubble,time);
+ wrapper.append(avatar,content);
+ return wrapper;
 }
-
-
-// ====================================
-// TIME FORMAT
-// ====================================
-
-function formatTime(dateString) {
-
-    const date = new Date(dateString);
-
-    return date.toLocaleTimeString("en-IN", {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
-
+function scrollToBottom(){messagesEl.scrollTop = messagesEl.scrollHeight;}
+function renderMessages(list, appendOnly=false){
+ if(!Array.isArray(list)) return;
+ if(firstLoad && list.length === 0){
+   messagesEl.innerHTML = '<div class="empty-state"><div class="empty-icon">🚀</div><b>Be the first to speak!</b><span>Drop a hello or share what you're working on.</span></div>';
+   firstLoad = false; return;
+ }
+ if(list.length === 0) return;
+ const wasNearBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 100;
+ if(!appendOnly){messagesEl.innerHTML = "";list.forEach(m=>messagesEl.appendChild(makeMessage(m)));}
+ else{
+   const empty=messagesEl.querySelector(".empty-state");if(empty)empty.remove();
+   list.forEach(m=>messagesEl.appendChild(makeMessage(m)));
+ }
+ list.forEach(m=>{const id=Number(m.id)||0;if(id>newestMessageId)newestMessageId=id;});
+ firstLoad = false;
+ if(!appendOnly || wasNearBottom) scrollToBottom();
 }
-
-
-// ====================================
-// CREATE MESSAGE ELEMENT
-// ====================================
-
-
-
-    function createMessageElement(message) {
-
-    const isOwn = Number(message.userId) === Number(currentUserId);
-
-    console.log("Message user ID:", message.userId);
-    console.log("Logged-in user ID:", currentUserId);
-    console.log("Is own message:", isOwn);
-
-    const wrapper = document.createElement("div");
-
-    wrapper.classList.add("message");
-    wrapper.classList.add(isOwn ? "own" : "other");
-
-    const content = document.createElement("div");
-    content.className = "message-content";
-
-    const bubble = document.createElement("div");
-    bubble.className = "message-bubble";
-    bubble.textContent = message.content;
-
-    const info = document.createElement("div");
-    info.className = "message-info";
-
-    info.textContent =
-        `${isOwn ? "You" : (message.sender?.name || "User")} · ${formatTime(message.createdAt)}`;
-
-    content.appendChild(bubble);
-    content.appendChild(info);
-
-    wrapper.appendChild(content);
-
-    return wrapper;
+async function fetchMessages(){
+ if(!token){notice.textContent="Please log in to use the community chat.";return;}
+ try{
+  const url = newestMessageId ? `${API_BASE}/chat/messages?after=${encodeURIComponent(newestMessageId)}` : `${API_BASE}/chat/messages`;
+  const response=await fetch(url,{headers:{Authorization:`Bearer ${token}`}});
+  if(!response.ok)throw new Error(`Chat API returned ${response.status}`);
+  const payload=await response.json();
+  const list=Array.isArray(payload)?payload:(payload.messages||payload.data||[]);
+  if(newestMessageId===0) renderMessages(list,false);
+  else if(list.length) renderMessages(list,true);
+  notice.textContent="";
+ }catch(error){
+  notice.textContent=error.message+" — check GET /api/chat/messages.";
+  if(firstLoad)messagesEl.innerHTML='<div class="empty-state"><div class="empty-icon">⚠️</div><b>Could not load messages</b><span>Check your connection and chat API.</span></div>';
+ }
 }
-
-
-
-
-
-// ====================================
-// SCROLL
-// ====================================
-
-function scrollToBottom() {
-
-    messagesContainer.scrollTop =
-        messagesContainer.scrollHeight;
-
+async function sendMessage(){
+ const content=input.value.trim();
+ if(!content||sending)return;
+ if(!token){notice.textContent="Please log in before sending a message.";return;}
+ sending=true;sendButton.disabled=true;notice.textContent="Sending...";
+ try{
+  const response=await fetch(`${API_BASE}/chat/messages`,{
+   method:"POST",
+   headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},
+   body:JSON.stringify({content})
+  });
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.message||payload.error||`Message send failed (${response.status})`);
+  const message=payload.message||payload.data||payload;
+  if(message && message.id){renderMessages([message],true);}
+  else await fetchMessages();
+  input.value="";updateCount();notice.textContent="Message sent.";scrollToBottom();
+ }catch(error){notice.textContent=error.message;}
+ finally{sending=false;sendButton.disabled=false;input.focus();}
 }
-
-
-// ====================================
-// APPEND MESSAGES
-// ====================================
-
-function appendMessages(messages) {
-
-    if (!messages.length) return;
-
-    const emptyMessage =
-        messagesContainer.querySelector(".empty-chat");
-
-    if (emptyMessage) {
-        emptyMessage.remove();
-    }
-
-    messages.forEach(message => {
-
-        const element =
-            createMessageElement(message);
-
-        messagesContainer.appendChild(element);
-
-        lastMessageId = Math.max(
-            lastMessageId,
-            Number(message.id)
-        );
-
-    });
-
-    scrollToBottom();
-
-}
-
-
-// ====================================
-// INITIAL MESSAGE LOAD
-// ====================================
-
-async function loadInitialMessages() {
-
-    try {
-
-        const response = await fetch(
-            `${API_URL}/messages`,
-            {
-                headers: getHeaders()
-            }
-        );
-
-        if (response.status === 401) {
-
-            sessionStorage.clear();
-
-            window.location.href = "login.html";
-
-            return;
-
-        }
-
-        if (!response.ok) {
-            throw new Error("Could not load messages");
-        }
-
-        const data = await response.json();
-
-        messagesContainer.innerHTML = "";
-
-        if (data.messages.length === 0) {
-
-            messagesContainer.innerHTML = `
-                <div class="empty-chat">
-                    No conversations yet.<br>
-                    Be the first to start a discussion!
-                </div>
-            `;
-
-        } else {
-
-            appendMessages(data.messages);
-
-        }
-
-        firstLoad = false;
-
-    } catch (error) {
-
-        console.error(error);
-
-        messagesContainer.innerHTML = `
-            <div class="empty-chat">
-                Unable to load messages.<br>
-                Please check your connection.
-            </div>
-        `;
-
-    }
-
-}
-
-
-// ====================================
-// FETCH NEW MESSAGES
-// ====================================
-
-async function loadNewMessages() {
-
-    if (isLoading || firstLoad || !token) return;
-
-    isLoading = true;
-
-    try {
-
-        const response = await fetch(
-            `${API_URL}/messages?after=${lastMessageId}`,
-            {
-                headers: getHeaders()
-            }
-        );
-
-        if (response.status === 401) {
-
-            sessionStorage.clear();
-
-            window.location.href = "login.html";
-
-            return;
-
-        }
-
-        if (!response.ok) {
-            throw new Error("Could not fetch new messages");
-        }
-
-        const data = await response.json();
-
-        appendMessages(data.messages);
-
-    } catch (error) {
-
-        console.error("Polling error:", error);
-
-    } finally {
-
-        isLoading = false;
-
-    }
-
-}
-
-
-// ====================================
-// SEND MESSAGE
-// ====================================
-
-messageForm.addEventListener("submit", async (e) => {
-
-    e.preventDefault();
-
-    const content = messageInput.value.trim();
-
-    if (!content) return;
-
-    if (content.length > 1000) {
-        alert("Message cannot exceed 1000 characters.");
-        return;
-    }
-
-    sendBtn.disabled = true;
-
-    try {
-
-        const response = await fetch(
-            `${API_URL}/messages`,
-            {
-                method: "POST",
-                headers: getHeaders(),
-                body: JSON.stringify({ content })
-            }
-        );
-
-        const data = await response.json();
-
-        if (response.status === 401) {
-
-            sessionStorage.clear();
-
-            window.location.href = "login.html";
-
-            return;
-
-        }
-
-        if (!response.ok) {
-
-            throw new Error(
-                data.message || "Message could not be sent"
-            );
-
-        }
-
-        messageInput.value = "";
-
-        charCount.textContent = "0 / 1000";
-
-        messageInput.focus();
-
-        // Polling retrieves the sent message shortly.
-
-    } catch (error) {
-
-        console.error(error);
-
-        alert(error.message || "Unable to send message.");
-
-    } finally {
-
-        sendBtn.disabled = false;
-
-    }
-
+function updateCount(){document.getElementById("charCount").textContent=`${input.value.length} / 1000`;}
+form.addEventListener("submit",event=>{event.preventDefault();sendMessage();});
+input.addEventListener("input",()=>{
+ updateCount();input.style.height="auto";input.style.height=Math.min(input.scrollHeight,120)+"px";
 });
-
-
-// ====================================
-// CHARACTER COUNTER
-// ====================================
-
-messageInput.addEventListener("input", () => {
-
-    charCount.textContent =
-        `${messageInput.value.length} / 1000`;
-
+input.addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();form.requestSubmit();}
 });
-
-
-// ====================================
-// LOGOUT
-// ====================================
-
-document.getElementById("logout")
-.addEventListener("click", (e) => {
-
-    e.preventDefault();
-
-    if (confirm("Are you sure you want to logout?")) {
-
-        sessionStorage.removeItem("token");
-
-        sessionStorage.removeItem("userId");
-
-        sessionStorage.removeItem("userName");
-
-        window.location.href = "login.html";
-
-    }
-
-});
-
-
-// ====================================
-// INITIALIZE CHAT
-// ====================================
-
-async function initializeChat() {
-
-    await loadInitialMessages();
-
-    // Check for new messages every 3 seconds
-
-    setInterval(loadNewMessages, 3000);
-
-}
-
-if (token) {
-    initializeChat();
-}
-
+if(token){fetchMessages();setInterval(fetchMessages,3000);}
+else{messagesEl.innerHTML='<div class="empty-state"><div class="empty-icon">🔒</div><b>Login required</b><span>Sign in to join the Focus community.</span></div>';notice.textContent="Your login token was not found.";}
 </script>
-
 </body>
 </html>
