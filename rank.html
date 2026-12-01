@@ -58,6 +58,312 @@ body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM San
 .ladder-status strong{display:block;font-size:11px;color:var(--accent-dark);font-weight:700}
 .ladder-status span{display:block;font-size:9px;color:var(--muted);margin-top:3px}
 .status-chip{display:inline-block;background:#f5e5dd;color:var(--accent-dark);border-radius:20px;padding:5px 8px;font-size:8px;letter-spacing:.5px;font-weight:800}
+/* FOCUS MUSIC PLAYER */
+
+.focus-player {
+    background: #fffefa;
+    border: 1px solid #e9e1d6;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    color: #342f2a;
+    font-family: "DM Sans", sans-serif;
+}
+
+.player-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.player-label,
+.now-playing,
+.playlist-heading {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #b9654d;
+}
+
+.player-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    margin-top: 4px;
+}
+
+.pro-badge {
+    background: #f5e5dd;
+    color: #984b38;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.music-message {
+    color: #8c8176;
+    font-size: 12px;
+}
+
+.music-locked {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: #f8f3ed;
+    border-radius: 9px;
+}
+
+.lock-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #f1e2d9;
+    color: #b9654d;
+    font-size: 22px;
+}
+
+.music-locked strong {
+    font-size: 13px;
+}
+
+.music-locked p {
+    font-size: 11px;
+    color: #8c8176;
+    margin-top: 4px;
+}
+
+.player-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.album-art {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #ead2c3, #f5e9dc);
+    color: #a95e48;
+    font-size: 32px;
+}
+
+.album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.track-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.track-details h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 18px;
+    margin: 5px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.track-details p {
+    color: #8c8176;
+    font-size: 11px;
+}
+
+.now-playing {
+    font-size: 8px;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-controls button {
+    border: none;
+    background: transparent;
+    color: #75675c;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.player-controls button:hover {
+    color: #b9654d;
+}
+
+.player-controls .play-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #b9654d;
+    color: white;
+    font-size: 15px;
+}
+
+.player-controls .play-button:hover {
+    background: #984b38;
+    color: white;
+}
+
+.music-timeline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 19px;
+    color: #96897d;
+    font-size: 9px;
+    font-variant-numeric: tabular-nums;
+}
+
+.music-timeline input,
+.volume-control input {
+    accent-color: #b9654d;
+    cursor: pointer;
+}
+
+.music-timeline input {
+    flex: 1;
+    min-width: 0;
+    height: 4px;
+}
+
+.music-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #8c8176;
+    font-size: 10px;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.volume-control input {
+    width: 85px;
+}
+
+.playlist-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 21px;
+    padding-top: 14px;
+    border-top: 1px solid #eee6dc;
+}
+
+.playlist-heading span:last-child {
+    color: #a09285;
+    font-size: 9px;
+    letter-spacing: 0;
+}
+
+.music-playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 9px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.music-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: #342f2a;
+}
+
+.music-track:hover,
+.music-track.active {
+    background: #f8eee8;
+}
+
+.music-track-number {
+    width: 20px;
+    color: #a09285;
+    font-size: 10px;
+}
+
+.music-track-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-track-copy strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.music-track-copy small {
+    display: block;
+    margin-top: 3px;
+    font-size: 9px;
+    color: #9a8d81;
+}
+
+.music-track-duration {
+    color: #9a8d81;
+    font-size: 9px;
+}
+
+.music-empty {
+    padding: 12px 4px;
+    color: #8c8176;
+    font-size: 11px;
+}
+
+@media(max-width: 500px) {
+    .focus-player {
+        padding: 15px;
+    }
+
+    .player-main {
+        gap: 11px;
+        flex-wrap: wrap;
+    }
+
+    .album-art {
+        width: 62px;
+        height: 62px;
+    }
+
+    .track-details {
+        flex-basis: calc(100% - 80px);
+    }
+
+    .player-controls {
+        width: 100%;
+        justify-content: center;
+        margin-top: 8px;
+    }
+}
+
 @media(max-width:600px){
  .page-shell{padding:17px 13px 30px}
  .topbar{gap:14px;flex-wrap:wrap}
@@ -102,7 +408,83 @@ body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM San
   </header>
 
   <div id="notice" class="notice" role="status">Loading rank…</div>
+  <!-- FOCUS MUSIC PLAYER -->
+<section class="focus-player" id="focusMusic">
 
+    <div class="player-heading">
+        <div>
+            <span class="player-label">FOCUS AUDIO</span>
+            <h2>Study music</h2>
+        </div>
+        <span class="pro-badge">PRO</span>
+    </div>
+
+    <div id="musicLoading" class="music-message">
+        Loading music...
+    </div>
+
+    <!-- Locked state for free users -->
+    <div id="musicLocked" class="music-locked" hidden>
+        <span class="lock-icon">♫</span>
+        <div>
+            <strong>Focus Music is locked</strong>
+            <p>Upgrade to Pro to listen while studying.</p>
+        </div>
+    </div>
+
+    <!-- Actual player -->
+    <div id="musicContent" hidden>
+
+        <div class="player-main">
+
+            <div class="album-art">
+                <img id="musicCover" src="" alt="Album artwork" hidden>
+                <span id="musicCoverFallback">♫</span>
+            </div>
+
+            <div class="track-details">
+                <span class="now-playing">NOW PLAYING</span>
+                <h3 id="musicTitle">Choose a track</h3>
+                <p id="musicArtist">Focus Music</p>
+            </div>
+
+            <div class="player-controls">
+                <button id="musicPrev" aria-label="Previous track">⏮</button>
+                <button id="musicPlay" class="play-button" aria-label="Play">▶</button>
+                <button id="musicNext" aria-label="Next track">⏭</button>
+            </div>
+
+        </div>
+
+        <div class="music-timeline">
+            <span id="musicCurrentTime">0:00</span>
+            <input id="musicSeek" type="range"
+                   min="0" max="1000" value="0">
+            <span id="musicDuration">0:00</span>
+        </div>
+
+        <div class="music-bottom">
+            <span id="musicStatus">Ready to play</span>
+
+            <div class="volume-control">
+                <span>♪</span>
+                <input id="musicVolume" type="range"
+                       min="0" max="1" step="0.01" value="0.7">
+            </div>
+        </div>
+
+        <div class="playlist-heading">
+            <span>PLAYLIST</span>
+            <span id="musicTrackCount">0 tracks</span>
+        </div>
+
+        <div id="musicPlaylist" class="music-playlist"></div>
+
+    </div>
+
+    <audio id="focusAudio" preload="metadata"></audio>
+
+</section>
   <section class="hero-rank">
     <div class="rank-main">
       <div class="rank-art-wrap">
