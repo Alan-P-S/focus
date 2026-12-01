@@ -3,126 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Focus | Leaderboard</title>
+<title>FOCUS — Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
-:root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--line:#30343d;--text:#f4f3ef;--muted:#9b9da5;--orange:#ff6b35;--yellow:#ffd166;--green:#83d483}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#392117 0,transparent 28%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button,select{font:inherit}
-.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#14161a;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:30px;flex-shrink:0}
-.brand{font:900 30px 'Barlow Condensed';letter-spacing:1px}.brand span{color:var(--orange)}.brand small{display:block;color:var(--muted);font:600 10px 'DM Sans';letter-spacing:2px;margin-top:-2px}
-.nav-label{color:#737781;font-size:10px;font-weight:800;letter-spacing:2px;margin:0 12px 10px}.nav{display:grid;gap:7px}.nav a{padding:12px 13px;border-radius:10px;color:#aeb0b7;font-weight:700;font-size:13px;display:flex;gap:12px;align-items:center}.nav a:hover,.nav a.active{background:#29221f;color:#fff}.nav a.active{border:1px solid #6d3826;box-shadow:inset 3px 0 var(--orange)}.nav .ico{width:20px;text-align:center;font-size:16px}
-.sidebar-bottom{margin-top:auto;background:linear-gradient(140deg,#302019,#1d1d22);border:1px solid #563323;border-radius:14px;padding:15px}.sidebar-bottom b{font:800 19px 'Barlow Condensed';display:block}.sidebar-bottom p{font-size:11px;color:var(--muted);line-height:1.5}.sidebar-bottom strong{color:var(--yellow)}
-.main{flex:1;min-width:0;padding:30px 36px 50px;max-width:1500px;margin:0 auto;width:100%}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;gap:16px}.eyebrow{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.page-title{font:900 clamp(32px,4vw,48px)/.95 'Barlow Condensed';text-transform:uppercase;margin:5px 0}.sub{color:var(--muted);font-size:13px}.user-chip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px 13px;border-radius:30px;font-size:12px;font-weight:700}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),var(--yellow));color:#21130d;font-weight:900}
-.card{background:linear-gradient(145deg,#1d2026,#17191e);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.card-title{font:800 21px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px}.muted{color:var(--muted)}.stat{font:900 38px 'Barlow Condensed';margin-top:8px}.stat-label{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:30px;background:#2a211c;color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}.bar{height:8px;background:#30333b;border-radius:20px;overflow:hidden}.bar>i{height:100%;display:block;background:linear-gradient(90deg,var(--orange),var(--yellow));border-radius:20px}
-.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:16px;margin-bottom:16px}.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;margin-top:22px}.podium-item{position:relative;text-align:center;background:#22252c;border:1px solid var(--line);border-radius:13px;padding:18px 8px 15px;min-width:0}.podium-item:nth-child(2){transform:translateY(-12px);border-color:#8b682e;background:linear-gradient(180deg,#3a2d19,#22252c);box-shadow:0 8px 24px #0003}.podium-item .crown{font-size:29px}.podium-name{font-weight:900;font-size:12px;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.podium-time{font:800 22px 'Barlow Condensed';color:var(--yellow);margin-top:4px}.podium-rank{font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:4px}.position-number{font:900 48px 'Barlow Condensed';margin:8px 0 0;color:var(--yellow)}.position-note{font-size:12px;color:var(--muted);line-height:1.6;margin:7px 0 15px}
-.table-card{padding:20px}.table-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.filter{background:#24272e;border:1px solid var(--line);color:#ddd;padding:9px 12px;border-radius:9px;outline:none;font-size:12px}.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;min-width:520px}.table th{text-align:left;color:#7e828c;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:12px 10px;border-bottom:1px solid var(--line)}.table td{padding:14px 10px;border-bottom:1px solid #292c32;font-size:13px}.table tr:last-child td{border-bottom:0}.rank-num{font:900 22px 'Barlow Condensed';color:#8b8e98}.rank-num.first{color:var(--yellow)}.player{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}.player .avatar{width:34px;height:34px;flex-shrink:0}.badge{font-size:10px;font-weight:900;padding:5px 8px;border-radius:6px;background:#2a2d34;color:#c6c8ce;white-space:nowrap}.badge.gold{background:#45361b;color:#ffd166}.badge.orange{background:#45271e;color:#ff9b70}.me-row{background:#2b211d}.me-row td:first-child{border-left:3px solid var(--orange)}.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}.status{font-size:11px;color:var(--muted);margin:12px 0 0;min-height:14px}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.position-card{min-height:180px}}
-@media(max-width:650px){.app{display:block}.sidebar{width:auto;padding:12px 14px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{display:inline-block;font-size:25px}.brand small{display:none}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto;margin-top:12px}.nav a{white-space:nowrap;padding:9px 11px;font-size:11px}.main{padding:22px 14px 40px}.topbar{align-items:flex-start}.user-chip{font-size:0}.user-chip .avatar{font-size:12px}.podium{gap:7px}.podium-item{padding:14px 5px}.podium-name{font-size:10px}.podium-time{font-size:19px}.table-card{padding:15px 12px}}
+:root{--bg:#101010;--panel:#191919;--panel2:#202020;--line:#303030;--muted:#929292;--text:#f4f1eb;--orange:#ff7a1a;--yellow:#ffc247;--green:#79d69b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#39200f 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+.app{display:flex;min-height:100vh}.sidebar{width:250px;padding:30px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#131313;flex-shrink:0}
+.brand{font:900 31px 'Barlow Condensed',sans-serif;letter-spacing:1px;color:#fff;padding:0 13px}.brand span{color:var(--orange)}.tagline{font-size:9px;letter-spacing:2.3px;color:#777;padding:0 14px;margin-top:1px;margin-bottom:42px}
+.nav-label{font-size:10px;color:#686868;letter-spacing:2px;font-weight:800;padding:0 13px;margin:0 0 12px}.nav a{display:flex;align-items:center;gap:13px;padding:13px 14px;margin:4px 0;color:#999;text-decoration:none;border-radius:9px;font-size:13px;font-weight:700;transition:.2s}.nav a:hover,.nav a.active{background:#2a1b12;color:#ff913e}.nav .ico{width:20px;text-align:center;font-size:16px}
+.quest{margin-top:auto;background:linear-gradient(140deg,#302015,#211811);border:1px solid #5a351c;border-radius:12px;padding:17px}.quest small{color:#ff9a4b;font-size:9px;letter-spacing:1.6px;font-weight:800}.quest h3{font:800 23px 'Barlow Condensed';margin:8px 0 4px}.quest p{font-size:11px;color:#aaa;line-height:1.5;margin:0}.questbar{height:5px;background:#49301f;border-radius:8px;margin-top:14px;overflow:hidden}.questbar i{display:block;width:42%;height:100%;background:var(--orange);border-radius:8px}
+main{flex:1;min-width:0;padding:34px clamp(20px,4vw,58px) 60px;max-width:1500px;margin:0 auto;width:100%}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:38px}.eyebrow{color:var(--orange);font-size:10px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}.user-chip{display:flex;align-items:center;gap:10px;background:#1c1c1c;border:1px solid var(--line);padding:7px 13px 7px 7px;border-radius:30px;font-size:12px;font-weight:700}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff9b3d,#e34d12);color:#1a1009;font-weight:900}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:27px}.heading h1{font:900 clamp(42px,6vw,64px)/.92 'Barlow Condensed';letter-spacing:.3px;margin:7px 0 8px;text-transform:uppercase}.heading p{color:var(--muted);font-size:13px;margin:0}.period{background:#1d1d1d;border:1px solid #393939;color:#eee;padding:11px 38px 11px 14px;border-radius:8px;font:700 12px 'DM Sans';outline:none;cursor:pointer}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:14px;align-items:end;margin:32px 0 35px}.podium-card{background:linear-gradient(160deg,#202020,#171717);border:1px solid var(--line);border-radius:13px;padding:23px 15px 18px;text-align:center;position:relative;min-width:0}.podium-card.first{min-height:230px;border-color:#80501f;background:linear-gradient(160deg,#382719,#1c1916);padding-top:28px}.podium-card:not(.first){min-height:200px}.place{font:900 31px 'Barlow Condensed';color:#aaa}.first .place{color:var(--yellow);font-size:38px}.podium-avatar{width:53px;height:53px;border-radius:50%;margin:9px auto 10px;display:grid;place-items:center;background:#353535;border:2px solid #777;font:900 19px 'Barlow Condensed'}.first .podium-avatar{width:64px;height:64px;border-color:var(--yellow);background:#5a3a1e;font-size:23px}.podium-name{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.podium-hours{font:800 25px 'Barlow Condensed';color:var(--orange);margin-top:5px}.podium-hours small{font:600 10px 'DM Sans';color:#999}.crown{position:absolute;top:-17px;left:calc(50% - 13px);font-size:24px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 13px}.section-head h2{font:800 26px 'Barlow Condensed';margin:0;text-transform:uppercase;letter-spacing:.5px}.section-head span{font-size:10px;color:#888;letter-spacing:1.4px;font-weight:800}
+.table-wrap{background:#181818;border:1px solid var(--line);border-radius:12px;overflow:hidden}.table-head,.player-row{display:grid;grid-template-columns:70px minmax(150px,1fr) 130px 120px;align-items:center;gap:10px;padding:14px 20px}.table-head{background:#202020;color:#777;font-size:9px;font-weight:800;letter-spacing:1.5px}.player-row{border-top:1px solid #292929;font-size:13px}.player-row.me{background:#2a1c13;box-shadow:inset 3px 0 var(--orange)}.rank-num{font:800 19px 'Barlow Condensed';color:#888}.player{display:flex;align-items:center;gap:11px;min-width:0}.mini-avatar{width:34px;height:34px;border-radius:50%;background:#303030;display:grid;place-items:center;font-size:11px;font-weight:800;color:#ddd;flex-shrink:0}.player-name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.you{font-size:9px;color:var(--orange);margin-left:6px;letter-spacing:1px}.hours{font-weight:800;color:#f2a04f}.rank-badge{display:inline-block;padding:5px 9px;border-radius:5px;background:#292929;color:#bbb;font-size:10px;font-weight:800;text-align:center}.empty{padding:45px 20px;text-align:center;color:#888;font-size:13px}.loading{padding:35px;text-align:center;color:#aaa}.error{color:#ff8d70}.footnote{font-size:10px;color:#777;margin-top:13px;line-height:1.5}.mobile-nav{display:none}
+@media(max-width:800px){.sidebar{width:205px}.table-head,.player-row{grid-template-columns:45px minmax(110px,1fr) 95px 90px;padding:12px}.heading{align-items:start;flex-direction:column}.period{width:100%}}
+@media(max-width:600px){.app{display:block}.sidebar{width:100%;height:auto;padding:15px 15px 10px;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:25px;padding:0}.tagline{margin:0 0 12px;padding:0;font-size:8px}.nav-label,.quest{display:none}.nav{display:flex;gap:5px;overflow:auto}.nav a{white-space:nowrap;padding:9px 11px;font-size:11px;margin:0}.nav .ico{display:none}main{padding:23px 15px 40px}.topline{margin-bottom:28px}.heading h1{font-size:48px}.podium{gap:7px}.podium-card{padding:16px 7px 13px;min-height:175px!important}.podium-card.first{min-height:198px!important}.podium-name{font-size:11px}.podium-hours{font-size:21px}.podium-avatar{width:43px;height:43px}.first .podium-avatar{width:52px;height:52px}.table-head,.player-row{grid-template-columns:34px minmax(95px,1fr) 76px 74px;gap:5px;padding:11px 9px}.table-head{font-size:8px}.player-row{font-size:11px}.mini-avatar{width:29px;height:29px}.rank-badge{font-size:8px;padding:4px 5px}.you{display:block;margin:2px 0 0}.section-head h2{font-size:23px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-  <a class="brand" href="dashboard.html">FOCUS<span>.</span><small>PLAY YOUR DAY</small></a>
-  <div><p class="nav-label">MAIN MENU</p><nav class="nav">
+  <div class="brand">FOCUS<span>.</span></div><div class="tagline">PLAY YOUR DAY</div>
+  <div class="nav-label">YOUR SPACE</div>
+  <nav class="nav">
     <a href="dashboard.html"><span class="ico">▦</span>Dashboard</a>
-    <a href="rank.html"><span class="ico">🏆</span>My Rank</a>
-    <a class="active" href="leaderboard.html"><span class="ico">⚡</span>Leaderboard</a>
-    <a href="chat.html"><span class="ico">💬</span>Community</a>
-  </nav></div>
-  <div class="sidebar-bottom"><span class="pill">DAILY QUEST</span><b>4 HOURS OF FOCUS</b><p>Complete today's challenge and earn bonus progress.</p><div class="bar"><i style="width:42%"></i></div><p><strong>1h 40m</strong> / 4h completed</p></div>
+    <a href="rank.html"><span class="ico">♜</span>My Rank</a>
+    <a class="active" href="leaderboard.html"><span class="ico">♛</span>Leaderboard</a>
+    <a href="chat.html"><span class="ico">◉</span>Community</a>
+  </nav>
+  <div class="quest"><small>DAILY QUEST</small><h3>4 HOURS OF FOCUS</h3><p>Every focused minute takes you closer to the top.</p><div class="questbar"><i></i></div></div>
 </aside>
-<main class="main">
-<header class="topbar"><div><div class="eyebrow">THE ARENA</div><h1 class="page-title">LEADERBOARD</h1><div class="sub">Compete with the community. Every focused minute counts.</div></div><div class="user-chip"><span class="avatar" id="userAvatar">P</span><span id="userName">PLAYER</span></div></header>
-<section class="hero">
- <div class="card"><div class="eyebrow">TOP PLAYERS</div><h2 class="card-title">THE ELITE THREE</h2><div class="podium" id="podium">
-  <div class="podium-item"><div class="crown">🥈</div><div class="podium-name">Loading...</div><div class="podium-time">—</div><div class="podium-rank">2ND PLACE</div></div>
-  <div class="podium-item"><div class="crown">👑</div><div class="podium-name">Loading...</div><div class="podium-time">—</div><div class="podium-rank">CHAMPION</div></div>
-  <div class="podium-item"><div class="crown">🥉</div><div class="podium-name">Loading...</div><div class="podium-time">—</div><div class="podium-rank">3RD PLACE</div></div>
- </div></div>
- <div class="card position-card"><div class="eyebrow">YOUR POSITION</div><h2 class="card-title">KEEP CLIMBING</h2><div class="position-number" id="myPosition">—</div><div class="stat-label">YOUR LEADERBOARD POSITION</div><p class="position-note" id="positionMessage">Stay consistent, complete your focus sessions, and move up the board.</p><span class="pill">NO SHORTCUTS. JUST FOCUS.</span></div>
-</section>
-<section class="card table-card">
- <div class="table-head"><div><div class="eyebrow">GLOBAL RANKINGS</div><h2 class="card-title">ALL PLAYERS</h2><div class="sub">Ranked by total recorded focus time.</div></div><select class="filter" id="period"><option value="all">All time</option><option value="weekly">This week</option></select></div>
- <div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>PLAYER</th><th>RANK</th><th>SESSIONS</th><th>FOCUS TIME</th></tr></thead><tbody id="leaderboardRows"><tr><td colspan="5" class="empty">Loading leaderboard...</td></tr></tbody></table></div>
- <p class="status" id="status" role="status"></p>
-</section>
+<main>
+  <div class="topline"><div class="eyebrow">THE ARENA / GLOBAL RANKINGS</div><div class="user-chip"><div class="avatar" id="userAvatar">?</div><span id="userName">PLAYER</span></div></div>
+  <div class="heading"><div><div class="eyebrow">COMPETE. FOCUS. LEVEL UP.</div><h1>LEADERBOARD</h1><p>See who's putting in the work. Your next level is one session away.</p></div>
+    <select class="period" id="period"><option value="weekly">Last 7 days</option><option value="monthly">Last 30 days</option><option value="all">All time</option></select>
+  </div>
+  <section class="podium" id="podium"><div class="loading">Loading the arena...</div></section>
+  <div class="section-head"><h2>GLOBAL RANKINGS</h2><span id="playerCount">0 PLAYERS</span></div>
+  <section class="table-wrap">
+    <div class="table-head"><div>RANK</div><div>PLAYER</div><div>FOCUS TIME</div><div>LEVEL</div></div>
+    <div id="players"><div class="loading">Fetching player stats...</div></div>
+  </section>
+  <div class="footnote">Rankings are calculated from completed focus-session duration. Break sessions are excluded by the leaderboard API.</div>
 </main>
 </div>
 <script>
-const API_BASE="https://focusbackend-aqdw.onrender.com/api";
-const token=localStorage.getItem("token")||sessionStorage.getItem("token");
-const currentUserId=localStorage.getItem("userId")||sessionStorage.getItem("userId");
-const displayName=localStorage.getItem("userName")||sessionStorage.getItem("userName")||"PLAYER";
-document.getElementById("userName").textContent=displayName;
-document.getElementById("userAvatar").textContent=(displayName[0]||"P").toUpperCase();
+(() => {
+  const API_BASE = "https://focusbackend-aqdw.onrender.com/api";
+  const periodSelect = document.getElementById("period");
+  const playersEl = document.getElementById("players");
+  const podiumEl = document.getElementById("podium");
+  const countEl = document.getElementById("playerCount");
 
-const rankTiers=[
- {name:"Bronze",hours:0},{name:"Silver",hours:20},{name:"Gold",hours:60},
- {name:"Platinum",hours:150},{name:"Ace I",hours:300},{name:"Ace II",hours:500},{name:"Conqueror",hours:800}
-];
-let allPlayers=[];
-function playerName(p){return p.name||p.username||p.userName||p.playerName||"Player";}
-function playerId(p){return p.userId??p.id??p.user?.id;}
-function focusSeconds(p){
- const seconds=Number(p.totalFocusSeconds??p.totalSeconds??p.focusSeconds??p.totalDuration??0);
- if(seconds>0)return seconds;
- const hours=Number(p.totalFocusHours??p.focusHours??p.hours??0);
- return hours*3600;
-}
-function rankFor(seconds){
- const hours=seconds/3600;let tier=rankTiers[0];
- rankTiers.forEach(r=>{if(hours>=r.hours)tier=r;});
- return tier.name;
-}
-function sessionsCount(p){return Number(p.sessionCount??p.totalSessions??p.sessionsCount??p.sessions?.length??0);}
-function sortedPlayers(players,period){
- return players.map(p=>({...p,_seconds:focusSeconds(p)})).sort((a,b)=>b._seconds-a._seconds);
-}
-function formatHours(seconds){return (seconds/3600).toFixed(1)+"h";}
-function renderPodium(players){
- const slots=[players[1],players[0],players[2]],icons=["🥈","👑","🥉"],labels=["2ND PLACE","CHAMPION","3RD PLACE"];
- document.getElementById("podium").innerHTML=slots.map((p,i)=>p?`<div class="podium-item"><div class="crown">${icons[i]}</div><div class="podium-name">${playerName(p)}</div><div class="podium-time">${formatHours(p._seconds)}</div><div class="podium-rank">${labels[i]}</div></div>`:`<div class="podium-item"><div class="crown">⭐</div><div class="podium-name">Awaiting player</div><div class="podium-time">—</div><div class="podium-rank">${labels[i]}</div></div>`).join("");
-}
-function renderTable(players){
- const tbody=document.getElementById("leaderboardRows");
- if(!players.length){tbody.innerHTML='<tr><td colspan="5" class="empty">No leaderboard players yet. Complete a focus session to get started!</td></tr>';document.getElementById("myPosition").textContent="—";return;}
- const myIndex=players.findIndex(p=>String(playerId(p))===String(currentUserId));
- document.getElementById("myPosition").textContent=myIndex>=0?"#"+(myIndex+1):"—";
- document.getElementById("positionMessage").textContent=myIndex>=0?(myIndex===0?"You're at the top! Keep defending your position.":`${(players[0]._seconds-players[myIndex]._seconds)/3600>0?((players[0]._seconds-players[myIndex]._seconds)/3600).toFixed(1):"0.0"} focus hours behind the leader. Keep pushing!`):"Your profile isn't in this leaderboard response yet. Complete a focus session and check again.";
- tbody.innerHTML=players.map((p,i)=>{
-  const isMe=String(playerId(p))===String(currentUserId);
-  const tier=rankFor(p._seconds);
-  return `<tr class="${isMe?"me-row":""}"><td><span class="rank-num ${i===0?"first":""}">${String(i+1).padStart(2,"0")}</span></td><td><div class="player"><span class="avatar">${playerName(p).charAt(0).toUpperCase()}</span><span>${playerName(p)}</span>${isMe?'<span class="badge orange">YOU</span>':""}</div></td><td><span class="badge ${tier==="Gold"||tier==="Conqueror"?"gold":""}">${tier.toUpperCase()}</span></td><td>${sessionsCount(p)}</td><td><b>${formatHours(p._seconds)}</b></td></tr>`;
- }).join("");
-}
-function extractPlayers(payload){
- if(Array.isArray(payload))return payload;
- return payload.leaderboard||payload.players||payload.users||payload.data||[];
-}
-async function loadLeaderboard(){
- const status=document.getElementById("status");
- status.textContent="Loading leaderboard data...";
- try{
-  if(!token)throw new Error("Please log in to view the leaderboard.");
-  const response=await fetch(`${API_BASE}/leaderboard`,{headers:{Authorization:`Bearer ${token}`}});
-  if(!response.ok)throw new Error(`Leaderboard API returned ${response.status}.`);
-  const payload=await response.json();
-  allPlayers=extractPlayers(payload);
-  const period=document.getElementById("period").value;
-  // The API must provide a period-specific result for weekly rankings.
-  // If it only returns a single list, keep the returned ranking as-is.
-  const players=sortedPlayers(allPlayers,period);
-  renderPodium(players);renderTable(players);
-  status.textContent=period==="weekly"?"Showing the API's returned ranking for this week.":"Leaderboard synced with your Focus account.";
- }catch(error){
-  document.getElementById("podium").innerHTML='<div class="podium-item"><div class="crown">🥈</div><div class="podium-name">—</div><div class="podium-time">—</div></div><div class="podium-item"><div class="crown">👑</div><div class="podium-name">—</div><div class="podium-time">—</div></div><div class="podium-item"><div class="crown">🥉</div><div class="podium-name">—</div><div class="podium-time">—</div></div>';
-  document.getElementById("leaderboardRows").innerHTML=`<tr><td colspan="5" class="empty">${error.message} Ensure GET /api/leaderboard returns an array or {leaderboard:[...] }.</td></tr>`;
-  document.getElementById("myPosition").textContent="—";status.textContent="Could not sync leaderboard.";
- }
-}
-document.getElementById("period").addEventListener("change",loadLeaderboard);
-loadLeaderboard();
+  function getToken() {
+    return localStorage.getItem("token") || sessionStorage.getItem("token") ||
+           localStorage.getItem("authToken") || sessionStorage.getItem("authToken") || "";
+  }
+  function getCurrentUserId() {
+    return String(localStorage.getItem("userId") || sessionStorage.getItem("userId") || "");
+  }
+  function getCurrentUserName() {
+    return localStorage.getItem("userName") || sessionStorage.getItem("userName") ||
+           localStorage.getItem("name") || sessionStorage.getItem("name") || "PLAYER";
+  }
+  const currentName = getCurrentUserName();
+  document.getElementById("userName").textContent = currentName.toUpperCase();
+  document.getElementById("userAvatar").textContent = initials(currentName);
+
+  function initials(name) {
+    return String(name || "?").trim().split(/\s+/).slice(0,2).map(x => x[0] || "").join("").toUpperCase() || "?";
+  }
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function formatTime(seconds) {
+    const hours = Math.max(0, Number(seconds) || 0) / 3600;
+    if (hours >= 100) return `${Math.floor(hours)}h`;
+    if (hours >= 1) return `${hours.toFixed(1)}h`;
+    return `${Math.round(hours * 60)}m`;
+  }
+  function getLevel(seconds) {
+    const hours = (Number(seconds) || 0) / 3600;
+    if (hours >= 800) return "CONQUEROR";
+    if (hours >= 500) return "ACE II";
+    if (hours >= 300) return "ACE I";
+    if (hours >= 150) return "PLATINUM";
+    if (hours >= 60) return "GOLD";
+    if (hours >= 20) return "SILVER";
+    return "BRONZE";
+  }
+  function normalizeStudents(payload) {
+    // The supplied backend controller responds with { period, students: [...] }.
+    if (Array.isArray(payload)) return payload;
+    if (payload && Array.isArray(payload.students)) return payload.students;
+    if (payload && payload.data && Array.isArray(payload.data.students)) return payload.data.students;
+    return [];
+  }
+  function renderPodium(list) {
+    if (!list.length) {
+      podiumEl.innerHTML = '<div class="empty" style="grid-column:1/-1">No focus sessions recorded for this period yet. Start a session and claim the top spot!</div>';
+      return;
+    }
+    const positions = [list[1], list[0], list[2]];
+    const labels = ["2ND", "1ST", "3RD"];
+    podiumEl.innerHTML = positions.map((p, i) => {
+      if (!p) return '<div class="podium-card" style="visibility:hidden"></div>';
+      const first = i === 1;
+      return `<div class="podium-card ${first ? "first" : ""}">
+        ${first ? '<div class="crown">♛</div>' : ""}
+        <div class="place">${labels[i]}</div>
+        <div class="podium-avatar">${escapeHTML(initials(p.name))}</div>
+        <div class="podium-name" title="${escapeHTML(p.name)}">${escapeHTML(p.name)}</div>
+        <div class="podium-hours">${formatTime(p.totalSeconds)} <small>FOCUSED</small></div>
+      </div>`;
+    }).join("");
+  }
+  function renderRows(list) {
+    if (!list.length) {
+      playersEl.innerHTML = '<div class="empty">No players to display yet.</div>';
+      return;
+    }
+    const myId = getCurrentUserId();
+    playersEl.innerHTML = list.map((p, index) => {
+      const isMe = myId && String(p.userId ?? p.id) === myId;
+      return `<div class="player-row ${isMe ? "me" : ""}">
+        <div class="rank-num">#${index + 1}</div>
+        <div class="player"><div class="mini-avatar">${escapeHTML(initials(p.name))}</div><div class="player-name">${escapeHTML(p.name || "Unknown player")}${isMe ? '<span class="you">YOU</span>' : ""}</div></div>
+        <div class="hours">${formatTime(p.totalSeconds)}</div>
+        <div><span class="rank-badge">${getLevel(p.totalSeconds)}</span></div>
+      </div>`;
+    }).join("");
+  }
+  async function loadLeaderboard() {
+    const period = periodSelect.value;
+    playersEl.innerHTML = '<div class="loading">Fetching player stats...</div>';
+    podiumEl.innerHTML = '<div class="loading" style="grid-column:1/-1">Loading the arena...</div>';
+    try {
+      const response = await fetch(`${API_BASE}/leaderboard?period=${encodeURIComponent(period)}`, {
+        method: "GET",
+        headers: { "Accept": "application/json", ...(getToken() ? { "Authorization": `Bearer ${getToken()}` } : {}) }
+      });
+      let payload;
+      try { payload = await response.json(); } catch { throw new Error("The server returned an unreadable response."); }
+      if (!response.ok) throw new Error(payload.message || `Request failed (${response.status})`);
+      const students = normalizeStudents(payload)
+        .map(s => ({ userId: s.userId ?? s.id, name: s.name || "Unknown player", totalSeconds: Number(s.totalSeconds) || 0 }))
+        .sort((a,b) => b.totalSeconds - a.totalSeconds);
+      countEl.textContent = `${students.length} PLAYER${students.length === 1 ? "" : "S"}`;
+      renderPodium(students.slice(0,3));
+      renderRows(students);
+    } catch (error) {
+      podiumEl.innerHTML = '<div class="empty error" style="grid-column:1/-1">Could not load the leaderboard.</div>';
+      playersEl.innerHTML = `<div class="empty error">${escapeHTML(error.message)}<br><br>Check that your backend is running and /api/leaderboard is available.</div>`;
+      countEl.textContent = "UNAVAILABLE";
+      console.error("Leaderboard load error:", error);
+    }
+  }
+  periodSelect.addEventListener("change", loadLeaderboard);
+  loadLeaderboard();
+})();
 </script>
 </body>
 </html>
