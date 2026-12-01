@@ -97,7 +97,7 @@ function scrollToBottom(){messagesEl.scrollTop = messagesEl.scrollHeight;}
 function renderMessages(list, appendOnly=false){
  if(!Array.isArray(list)) return;
  if(firstLoad && list.length === 0){
-   messagesEl.innerHTML = '<div class="empty-state"><div class="empty-icon">🚀</div><b>Be the first to speak!</b><span>Drop a hello or share what you're working on.</span></div>';
+   messagesEl.innerHTML = '<div class="empty-state"><div class="empty-icon">🚀</div><b>Be the first to speak!</b><span>Drop a hello or share what youre working on.</span></div>';
    firstLoad = false; return;
  }
  if(list.length === 0) return;
