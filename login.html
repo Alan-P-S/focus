@@ -1,496 +1,202 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Focus — Login</title>
-
+<meta name="theme-color" content="#111318">
+<title>Focus — Login / Register</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  min-height: 100vh;
-  background: #f8f7f4;
-  font-family: 'DM Sans', sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  color: #292923;
-}
-
-.wrapper {
-  width: 100%;
-  max-width: 950px;
-  min-height: 570px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: white;
-  border-radius: 25px;
-  overflow: hidden;
-  box-shadow: 0 15px 60px rgba(0,0,0,0.05);
-}
-
-/* LEFT PANEL */
-
-.left-panel {
-  background: #f2e9df;
-  padding: 50px 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  font-weight: 700;
-}
-
-.logo span {
-  color: #d97757;
-}
-
-.illustration {
-  text-align: center;
-  padding: 20px 0;
-}
-
-.illustration .tomato {
-  font-size: 110px;
-  display: block;
-  margin-bottom: 25px;
-}
-
-.illustration h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 32px;
-  line-height: 1.3;
-  margin-bottom: 15px;
-}
-
-.illustration p {
-  color: #82776d;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.left-footer {
-  color: #9b8d80;
-  font-size: 12px;
-}
-
-/* RIGHT PANEL */
-
-.right-panel {
-  padding: 55px 45px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.form-heading {
-  margin-bottom: 35px;
-}
-
-.form-heading h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  margin-bottom: 10px;
-}
-
-.form-heading p {
-  font-size: 13px;
-  color: #99958e;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 9px;
-  color: #55554e;
-}
-
-input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #eae8e2;
-  border-radius: 11px;
-  outline: none;
-  font-family: inherit;
-  font-size: 14px;
-  transition: .2s;
-  background: #fdfdfc;
-}
-
-input:focus {
-  border-color: #d97757;
-  box-shadow: 0 0 0 3px rgba(217,119,87,.08);
-}
-
-.password-box {
-  position: relative;
-}
-
-.password-box input {
-  padding-right: 70px;
-}
-
-.toggle-password {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: none;
-  color: #d97757;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.options {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  margin: 5px 0 25px;
-}
-
-.remember {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #777;
-}
-
-.remember input {
-  width: 14px;
-  height: 14px;
-  accent-color: #d97757;
-}
-
-a {
-  color: #d97757;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.login-btn {
-  width: 100%;
-  border: none;
-  border-radius: 11px;
-  background: #d97757;
-  color: white;
-  padding: 16px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.login-btn:hover {
-  background: #c66546;
-  transform: translateY(-2px);
-}
-
-.login-btn:disabled {
-  opacity: .65;
-  cursor: wait;
-  transform: none;
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: #aaa;
-  font-size: 11px;
-  margin: 25px 0;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: #eee;
-}
-
-.register {
-  text-align: center;
-  font-size: 13px;
-  color: #999;
-}
-
-.message {
-  font-size: 12px;
-  margin-top: 15px;
-  text-align: center;
-}
-
-.message.error {
-  color: #c44e4e;
-}
-
-.message.success {
-  color: #58845b;
-}
-
-@media(max-width: 700px) {
-  .wrapper {
-    grid-template-columns: 1fr;
-    max-width: 430px;
-  }
-
-  .left-panel {
-    padding: 25px;
-    min-height: 230px;
-  }
-
-  .illustration {
-    padding: 15px 0;
-  }
-
-  .illustration .tomato {
-    font-size: 55px;
-    margin-bottom: 10px;
-  }
-
-  .illustration h2 {
-    font-size: 23px;
-  }
-
-  .illustration p,
-  .left-footer {
-    display: none;
-  }
-
-  .right-panel {
-    padding: 35px 25px;
-  }
-
-  .form-heading h1 {
-    font-size: 29px;
-  }
-}
+:root{--bg:#111318;--panel:#1b2029;--panel2:#151a22;--line:#333c49;--text:#f4f5f7;--muted:#9ba5b4;--orange:#ff914d;--yellow:#ffd166;--green:#65d6a0;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 10%,#4b2b1c55,transparent 34%),radial-gradient(ellipse at 88% 90%,#243a5050,transparent 35%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;display:flex;flex-direction:column}
+a{color:inherit}.topbar{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:24px 0;display:flex;align-items:center;justify-content:space-between}.brand{text-decoration:none;font:900 36px/1 "Barlow Condensed";letter-spacing:-1px}.brand span{color:var(--orange)}.brand small{display:block;font:800 9px "DM Sans";letter-spacing:2px;color:var(--muted);margin-top:6px}.top-note{font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}.top-note b{color:var(--green)}
+main{width:min(1160px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:55px;align-items:center;padding:28px 0 65px}
+.intro{padding:10px 0}.eyebrow{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.intro h1{font:900 clamp(48px,7vw,82px)/.88 "Barlow Condensed";text-transform:uppercase;letter-spacing:-1px;margin:18px 0}.intro h1 span{color:var(--orange)}.intro-copy{max-width:450px;color:#aeb7c4;font-size:13px;line-height:1.8}.feature-list{display:grid;gap:12px;margin-top:30px}.feature{display:flex;align-items:center;gap:12px;color:#dce1e8;font-size:12px;font-weight:700}.feature-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #3c4654;background:#202733;border-radius:10px;font-size:16px}.mini-stats{display:flex;gap:25px;margin-top:35px;padding-top:22px;border-top:1px solid var(--line)}.mini-stats strong{display:block;font:800 26px "Barlow Condensed";color:var(--yellow)}.mini-stats small{display:block;font-size:9px;color:var(--muted);letter-spacing:1px;font-weight:800;text-transform:uppercase;margin-top:2px}
+.auth-card{background:linear-gradient(145deg,#252c37,#191e26);border:1px solid #3a4553;border-radius:21px;padding:26px;box-shadow:0 25px 80px #0007;position:relative;overflow:hidden}.auth-card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ff914d14;filter:blur(35px);top:-80px;right:-60px;pointer-events:none}.auth-card>*{position:relative}.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.card-top h2{font:800 25px "Barlow Condensed";text-transform:uppercase;margin:0}.season-tag{font-size:8px;font-weight:900;letter-spacing:1px;color:var(--yellow);border:1px solid #705b37;background:#3a3020;padding:7px 9px;border-radius:7px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#141920;border:1px solid #333d4b;border-radius:11px;padding:5px;margin-bottom:22px}.tab{border:0;background:transparent;color:#8994a3;border-radius:8px;padding:11px;font-size:11px;font-weight:900;letter-spacing:.5px}.tab.active{background:linear-gradient(135deg,#ff914d,#ffb763);color:#21170f;box-shadow:0 4px 14px #ff914d30}
+.form-title{font:800 31px "Barlow Condensed";text-transform:uppercase;margin:0 0 4px}.form-sub{font-size:11px;color:var(--muted);margin:0 0 20px}.field{margin:14px 0}.field label{display:block;color:#c2cad4;font-size:9px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:7px}.field input{width:100%;height:46px;padding:0 13px;border:1px solid #414c5b;border-radius:9px;background:#131920;color:white;font-size:12px;outline:none;transition:.2s}.field input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff914d1c}.field input::placeholder{color:#687484}.password-wrap{position:relative}.password-wrap input{padding-right:68px}.toggle-pass{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--orange);font-size:9px;font-weight:900;letter-spacing:.7px;padding:7px}.row-options{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:11px 0 18px;font-size:10px;color:var(--muted)}.check{display:flex;align-items:center;gap:7px}.check input{accent-color:var(--orange)}.forgot{color:var(--orange);text-decoration:none;font-weight:800}.submit{width:100%;height:47px;border:0;border-radius:10px;background:linear-gradient(120deg,#ff914d,#ffbd69);color:#24170e;font-size:11px;font-weight:1000;letter-spacing:1px;box-shadow:0 8px 22px #ff914d25;transition:.2s}.submit:hover{transform:translateY(-2px);filter:brightness(1.06)}.submit:disabled{opacity:.6;cursor:wait;transform:none}.divider{display:flex;align-items:center;gap:12px;color:#758091;font-size:9px;font-weight:800;letter-spacing:1px;margin:18px 0}.divider:before,.divider:after{content:"";height:1px;background:#3a4350;flex:1}.switch-text{text-align:center;color:var(--muted);font-size:10px;margin:17px 0 0}.switch-text button{border:0;background:none;color:var(--orange);font-size:10px;font-weight:900}.message{display:none;padding:10px 12px;border-radius:9px;font-size:10px;line-height:1.5;margin:0 0 14px}.message.show{display:block}.message.error{color:#ffaaaa;background:#49262b;border:1px solid #794149}.message.success{color:#a5f0c8;background:#1d3b31;border:1px solid #326c55}.terms{font-size:9px;line-height:1.6;color:#788392;text-align:center;margin:15px 0 0}.terms a{color:#b5bfcc}.hidden{display:none!important}footer{text-align:center;color:#687382;font-size:9px;letter-spacing:1px;padding:0 15px 20px}
+@media(max-width:850px){main{grid-template-columns:1fr;max-width:520px;gap:24px;padding-top:15px}.intro{padding:0}.intro h1{font-size:56px;margin:12px 0}.intro-copy{max-width:none}.feature-list{grid-template-columns:1fr 1fr;margin-top:18px}.mini-stats{margin-top:20px;padding-top:15px}.top-note{font-size:8px}}@media(max-width:480px){.topbar,main{width:calc(100% - 26px)}.topbar{padding:17px 0}.brand{font-size:31px}.top-note{max-width:130px;text-align:right;line-height:1.5}.intro h1{font-size:48px}.intro-copy{font-size:11px}.feature-list{gap:8px}.feature{font-size:10px}.feature-icon{width:30px;height:30px}.auth-card{padding:19px;border-radius:16px}.card-top h2{font-size:22px}.mini-stats{gap:18px}}
 </style>
 </head>
-
 <body>
+<header class="topbar">
+  <a class="brand" href="index.html">focus<span>.</span><small>LEVEL UP YOUR LEARNING</small></a>
+  <div class="top-note"><b>● SYSTEM ONLINE</b><br>YOUR NEXT LEVEL STARTS HERE</div>
+</header>
 
-<div class="wrapper">
-
-  <div class="left-panel">
-
-    <div class="logo">focus<span>.</span></div>
-
-    <div class="illustration">
-      <span class="tomato">🍅</span>
-      <h2>Make time<br>for what matters.</h2>
-      <p>
-        Your journey towards better focus<br>
-        and productive learning starts here.
-      </p>
+<main>
+  <section class="intro">
+    <div class="eyebrow">YOUR STUDY JOURNEY STARTS NOW</div>
+    <h1>FOCUS HARD.<br><span>LEVEL UP.</span></h1>
+    <p class="intro-copy">Turn study time into progress. Build your streak, complete daily challenges, climb the ranks and become the most focused version of yourself.</p>
+    <div class="feature-list">
+      <div class="feature"><span class="feature-icon">⚡</span> Earn XP for every session</div>
+      <div class="feature"><span class="feature-icon">🏆</span> Climb the rank ladder</div>
+      <div class="feature"><span class="feature-icon">🔥</span> Build your daily streak</div>
+      <div class="feature"><span class="feature-icon">🎯</span> Beat your study goals</div>
     </div>
-
-    <div class="left-footer">
-      STUDY WITH INTENTION · GROW EVERY DAY
+    <div class="mini-stats">
+      <div><strong>01</strong><small>Start focused</small></div>
+      <div><strong>∞</strong><small>Keep improving</small></div>
+      <div><strong>100%</strong><small>Your potential</small></div>
     </div>
+  </section>
 
-  </div>
-
-  <div class="right-panel">
-
-    <div class="form-heading">
-      <h1>Welcome back.</h1>
-      <p>Enter your details to continue your study journey.</p>
+  <section class="auth-card">
+    <div class="card-top"><h2>PLAYER ACCESS</h2><span class="season-tag">SEASON 01 · OPEN</span></div>
+    <div class="tabs" role="tablist" aria-label="Authentication">
+      <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">LOGIN</button>
+      <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">CREATE ACCOUNT</button>
     </div>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
 
     <form id="loginForm">
-
-      <div class="form-group">
-        <label for="email">EMAIL ADDRESS</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="you@example.com"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label for="password">PASSWORD</label>
-
-        <div class="password-box">
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required
-          >
-
-          <button
-            type="button"
-            class="toggle-password"
-            id="togglePassword"
-          >
-            SHOW
-          </button>
-        </div>
-      </div>
-
-      <div class="options">
-        <label class="remember">
-          <input type="checkbox" id="remember">
-          Remember me
-        </label>
-
-        <a href="forgot-password.html">Forgot password?</a>
-      </div>
-
-      <button type="submit" class="login-btn" id="loginBtn">
-        Sign in →
-      </button>
-
-      <div class="message" id="message"></div>
-
+      <h3 class="form-title">WELCOME BACK</h3>
+      <p class="form-sub">Your next session is waiting. Get back in the game.</p>
+      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="field"><label for="loginPassword">Password</label><div class="password-wrap"><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="toggle-pass" type="button" data-target="loginPassword">SHOW</button></div></div>
+      <div class="row-options"><label class="check"><input type="checkbox" id="rememberMe" checked> Keep me logged in</label><a class="forgot" href="#" id="forgotLink">Forgot password?</a></div>
+      <button class="submit" id="loginSubmit" type="submit">ENTER FOCUS →</button>
+      <p class="switch-text">New player? <button type="button" id="toRegister">Create your account</button></p>
     </form>
 
-    <div class="divider">NEW TO FOCUS?</div>
-
-    <div class="register">
-      Don't have an account?
-      <a href="register.html">Create account</a>
-    </div>
-
-  </div>
-
-</div>
+    <form id="registerForm" class="hidden">
+      <h3 class="form-title">JOIN THE GAME</h3>
+      <p class="form-sub">Create your player profile and start earning progress.</p>
+      <div class="field"><label for="registerName">Player name</label><input id="registerName" type="text" placeholder="What should we call you?" autocomplete="name" maxlength="60" required></div>
+      <div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="field"><label for="registerPassword">Password</label><div class="password-wrap"><input id="registerPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required><button class="toggle-pass" type="button" data-target="registerPassword">SHOW</button></div></div>
+      <div class="field"><label for="confirmPassword">Confirm password</label><div class="password-wrap"><input id="confirmPassword" type="password" placeholder="Enter password again" autocomplete="new-password" minlength="8" required><button class="toggle-pass" type="button" data-target="confirmPassword">SHOW</button></div></div>
+      <div class="row-options"><label class="check"><input type="checkbox" id="agreeTerms" required> I agree to the terms of use</label></div>
+      <button class="submit" id="registerSubmit" type="submit">CREATE PLAYER ACCOUNT →</button>
+      <p class="switch-text">Already have an account? <button type="button" id="toLogin">Login</button></p>
+    </form>
+    <div class="divider">FOCUS · IMPROVE · REPEAT</div>
+    <p class="terms">By continuing, you agree to use Focus respectfully and keep your account credentials secure.</p>
+  </section>
+</main>
+<footer>FOCUS ON PROGRESS, NOT PERFECTION · KEEP SHOWING UP</footer>
 
 <script>
+/*
+  BACKEND CONFIGURATION
+  These are the conventional defaults. If your Express routes or request
+  field names differ, update these values to match your authRoutes.js.
+*/
+const API_BASE = "https://focusbackend-aqdw.onrender.com/api";
+const LOGIN_ENDPOINT = `${API_BASE}/auth/login`;
+const REGISTER_ENDPOINT = `${API_BASE}/auth/register`;
+const DASHBOARD_PAGE = "dashboard.html";
 
-// Backend login endpoint
-const API = "https://focusbackend-aqdw.onrender.com/api/auth/login";
+const $ = id => document.getElementById(id);
+const message = $("message");
 
-const loginForm = document.getElementById("loginForm");
-const passwordInput = document.getElementById("password");
-const togglePassword = document.getElementById("togglePassword");
-const loginBtn = document.getElementById("loginBtn");
-const message = document.getElementById("message");
-
-// Show / hide password
-togglePassword.addEventListener("click", () => {
-
-  if(passwordInput.type === "password") {
-    passwordInput.type = "text";
-    togglePassword.textContent = "HIDE";
-  } else {
-    passwordInput.type = "password";
-    togglePassword.textContent = "SHOW";
-  }
-
-});
-
-// Login
-loginForm.addEventListener("submit", async (e) => {
-
-  e.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const password = passwordInput.value;
-
-  if(!email || !password) {
-    showMessage("Please fill all fields.", "error");
-    return;
-  }
-
-  loginBtn.disabled = true;
-  loginBtn.textContent = "Signing in...";
-  showMessage("", "");
-
-  try {
-
-    const response = await fetch(API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        email,
-        password
-      })
-    });
-
-    const data = await response.json();
-
-    if(!response.ok) {
-      throw new Error(data.message || "Invalid email or password.");
-    }
-
-    // Save authentication token
-    // Prefer a secure HttpOnly cookie for production.
-    if(data.token) {
-      sessionStorage.setItem("token", data.token);
-      sessionStorage.setItem("userId", data.user.id);
-sessionStorage.setItem("userName", data.user.name);
-    }
-
-    if(document.getElementById("remember").checked) {
-      localStorage.setItem("userEmail", email);
-    } else {
-      localStorage.removeItem("userEmail");
-    }
-
-    showMessage("Login successful! Redirecting...", "success");
-
-    setTimeout(() => {
-      window.location.href = "index.html";
-    }, 700);
-
-  } catch(error) {
-
-    showMessage(error.message, "error");
-
-  } finally {
-
-    loginBtn.disabled = false;
-    loginBtn.textContent = "Sign in →";
-
-  }
-
-});
-
-function showMessage(text, type) {
+function showMessage(text, type="error") {
   message.textContent = text;
-  message.className = "message " + type;
+  message.className = `message show ${type}`;
+}
+function clearMessage() {
+  message.textContent = "";
+  message.className = "message";
+}
+function switchMode(mode) {
+  clearMessage();
+  const login = mode === "login";
+  $("loginForm").classList.toggle("hidden", !login);
+  $("registerForm").classList.toggle("hidden", login);
+  $("loginTab").classList.toggle("active", login);
+  $("registerTab").classList.toggle("active", !login);
+  $("loginTab").setAttribute("aria-selected", String(login));
+  $("registerTab").setAttribute("aria-selected", String(!login));
+}
+$("loginTab").addEventListener("click", () => switchMode("login"));
+$("registerTab").addEventListener("click", () => switchMode("register"));
+$("toRegister").addEventListener("click", () => switchMode("register"));
+$("toLogin").addEventListener("click", () => switchMode("login"));
+
+document.querySelectorAll(".toggle-pass").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = $(button.dataset.target);
+    const reveal = input.type === "password";
+    input.type = reveal ? "text" : "password";
+    button.textContent = reveal ? "HIDE" : "SHOW";
+  });
+});
+
+function setLoading(button, loading, text) {
+  button.disabled = loading;
+  button.textContent = loading ? "PLEASE WAIT..." : text;
+}
+function saveAuth(data, fallbackName) {
+  // Handles common response formats: {token,user}, {accessToken,user}, or {data:{...}}
+  const payload = data.data || data;
+  const authToken = payload.token || payload.accessToken || payload.jwt;
+  const user = payload.user || payload.student || payload.account || {};
+  if (!authToken) throw new Error(data.message || "The server did not return an authentication token.");
+
+  const store = $("rememberMe").checked ? localStorage : sessionStorage;
+  const other = store === localStorage ? sessionStorage : localStorage;
+  ["token","userId","userName"].forEach(key => other.removeItem(key));
+  store.setItem("token", authToken);
+
+  const id = user.id ?? user.userId ?? payload.userId ?? payload.id;
+  const name = user.name ?? user.username ?? user.fullName ?? payload.name ?? fallbackName;
+  if (id != null) store.setItem("userId", String(id));
+  if (name) store.setItem("userName", String(name));
+  window.location.href = DASHBOARD_PAGE;
+}
+async function postAuth(url, body, button, defaultText, fallbackName) {
+  setLoading(button, true, defaultText);
+  clearMessage();
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || data.error || `Request failed (${response.status}).`);
+    saveAuth(data, fallbackName);
+  } catch (error) {
+    console.error("Authentication error:", error);
+    showMessage(error.message || "Unable to connect to Focus. Please try again.");
+  } finally {
+    setLoading(button, false, defaultText);
+  }
 }
 
-// Restore remembered email
-const savedEmail = localStorage.getItem("userEmail");
+$("loginForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+  if (!email || !password) return showMessage("Enter your email and password.");
+  postAuth(LOGIN_ENDPOINT, { email, password }, $("loginSubmit"), "ENTER FOCUS →");
+});
 
-if(savedEmail) {
-  document.getElementById("email").value = savedEmail;
-  document.getElementById("remember").checked = true;
+$("registerForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = $("registerName").value.trim();
+  const email = $("registerEmail").value.trim();
+  const password = $("registerPassword").value;
+  const confirmPassword = $("confirmPassword").value;
+  if (!name || !email || !password || !confirmPassword) return showMessage("Please complete all fields.");
+  if (password.length < 8) return showMessage("Use a password with at least 8 characters.");
+  if (password !== confirmPassword) return showMessage("Your passwords do not match.");
+  if (!$("agreeTerms").checked) return showMessage("Please agree to the terms of use.");
+  postAuth(REGISTER_ENDPOINT, { name, email, password }, $("registerSubmit"), "CREATE PLAYER ACCOUNT →", name);
+});
+
+$("forgotLink").addEventListener("click", event => {
+  event.preventDefault();
+  showMessage("Password reset is not connected yet. Add your backend password-reset route to enable this feature.", "error");
+});
+
+// If already authenticated, skip the login screen.
+if (localStorage.getItem("token") || sessionStorage.getItem("token")) {
+  window.location.replace(DASHBOARD_PAGE);
 }
-
 </script>
-
 </body>
 </html>

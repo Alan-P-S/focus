@@ -1,686 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f1e9"><title>Focus — Your Rank</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus | My Rank</title>
 <style>
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#f7f4ee;--surface:#fffefa;--line:#e9e1d6;--text:#342f2a;--muted:#8c8176;--accent:#b9654d;--accent-dark:#984b38;--green:#718064}
-body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
-.page-shell{max-width:850px;margin:auto;padding:24px 20px 40px}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.brand{font:700 28px "Playfair Display",serif;color:var(--text);text-decoration:none;letter-spacing:-1px}
-.brand span{color:var(--accent)}
-.top-nav{display:flex;gap:22px}
-.top-nav a{font-size:12px;font-weight:600;color:var(--muted);text-decoration:none}
-.top-nav a.active,.top-nav a:hover{color:var(--accent-dark)}
-.notice{font-size:12px;color:var(--muted);padding:10px 0}
-.notice:empty{display:none}
-.notice.error{color:#a64f42}
-.notice.success{display:none}
-.hero-rank{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
-.rank-main{display:flex;align-items:center;gap:24px}
-.rank-art-wrap{width:145px;height:145px;flex:0 0 145px;display:grid;place-items:center}
-.rank-art{width:138px;height:138px;object-fit:contain}
-.rank-fallback{font:700 30px "Playfair Display",serif;color:var(--accent-dark)}
-.rank-overline{font-size:9px;letter-spacing:1.2px;color:var(--muted);font-weight:800;margin-bottom:7px}
-.rank-details h1{font:600 clamp(32px,5vw,44px)/1.1 "Playfair Display",serif;color:var(--accent-dark)}
-.rank-stats{display:flex;gap:28px;margin-top:15px}
-.rank-stats div{display:flex;flex-direction:column;gap:3px}
-.rank-stats strong{font:600 20px "Playfair Display",serif}
-.rank-stats span{font-size:8px;letter-spacing:.8px;color:var(--muted);font-weight:700}
-.rank-progress{border-top:1px solid var(--line);margin-top:20px;padding-top:17px}
-.progress-heading,.progress-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.progress-heading{font-size:12px;font-weight:600;margin-bottom:9px}
-.progress-heading strong{color:var(--accent-dark)}
-.progress-track{height:8px;background:#eee5dc;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .6s ease}
-.progress-foot{font-size:10px;color:var(--muted);margin-top:8px}
-.progress-foot strong{color:var(--accent-dark);font-weight:700}
-.progression-section{margin-top:36px}
-.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
-.section-heading h2{font:600 26px "Playfair Display",serif}
-.section-heading span{font-size:10px;color:var(--muted)}
-.rank-ladder{display:flex;flex-direction:column;gap:8px}
-.ladder-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 14px;min-height:64px}
-.ladder-item.current{background:#fcf3ee;border-color:#d9ad9c}
-.ladder-item.completed{opacity:.7}
-.ladder-image-wrap{width:44px;height:44px;display:grid;place-items:center}
-.ladder-image{width:42px;height:42px;object-fit:contain}
-.ladder-fallback{font:600 14px "Playfair Display",serif;color:var(--accent-dark)}
-.ladder-name{font:600 15px "Playfair Display",serif}
-.ladder-meta{font-size:9px;color:var(--muted);margin-top:3px}
-.ladder-status{text-align:right;min-width:105px}
-.ladder-status strong{display:block;font-size:11px;color:var(--accent-dark);font-weight:700}
-.ladder-status span{display:block;font-size:9px;color:var(--muted);margin-top:3px}
-.status-chip{display:inline-block;background:#f5e5dd;color:var(--accent-dark);border-radius:20px;padding:5px 8px;font-size:8px;letter-spacing:.5px;font-weight:800}
-/* FOCUS MUSIC PLAYER */
-
-.focus-player {
-    background: #fffefa;
-    border: 1px solid #e9e1d6;
-    border-radius: 12px;
-    padding: 20px;
-    margin: 20px 0;
-    color: #342f2a;
-    font-family: "DM Sans", sans-serif;
-}
-
-.player-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-}
-
-.player-label,
-.now-playing,
-.playlist-heading {
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    color: #b9654d;
-}
-
-.player-heading h2 {
-    font-family: "Playfair Display", serif;
-    font-size: 22px;
-    margin-top: 4px;
-}
-
-.pro-badge {
-    background: #f5e5dd;
-    color: #984b38;
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 9px;
-    font-weight: 800;
-}
-
-.music-message {
-    color: #8c8176;
-    font-size: 12px;
-}
-
-.music-locked {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px;
-    background: #f8f3ed;
-    border-radius: 9px;
-}
-
-.lock-icon {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
-    background: #f1e2d9;
-    color: #b9654d;
-    font-size: 22px;
-}
-
-.music-locked strong {
-    font-size: 13px;
-}
-
-.music-locked p {
-    font-size: 11px;
-    color: #8c8176;
-    margin-top: 4px;
-}
-
-.player-main {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.album-art {
-    width: 76px;
-    height: 76px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #ead2c3, #f5e9dc);
-    color: #a95e48;
-    font-size: 32px;
-}
-
-.album-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.track-details {
-    flex: 1;
-    min-width: 0;
-}
-
-.track-details h3 {
-    font-family: "Playfair Display", serif;
-    font-size: 18px;
-    margin: 5px 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.track-details p {
-    color: #8c8176;
-    font-size: 11px;
-}
-
-.now-playing {
-    font-size: 8px;
-}
-
-.player-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.player-controls button {
-    border: none;
-    background: transparent;
-    color: #75675c;
-    font-size: 17px;
-    cursor: pointer;
-    padding: 6px;
-}
-
-.player-controls button:hover {
-    color: #b9654d;
-}
-
-.player-controls .play-button {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #b9654d;
-    color: white;
-    font-size: 15px;
-}
-
-.player-controls .play-button:hover {
-    background: #984b38;
-    color: white;
-}
-
-.music-timeline {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 19px;
-    color: #96897d;
-    font-size: 9px;
-    font-variant-numeric: tabular-nums;
-}
-
-.music-timeline input,
-.volume-control input {
-    accent-color: #b9654d;
-    cursor: pointer;
-}
-
-.music-timeline input {
-    flex: 1;
-    min-width: 0;
-    height: 4px;
-}
-
-.music-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 10px;
-    color: #8c8176;
-    font-size: 10px;
-}
-
-.volume-control {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.volume-control input {
-    width: 85px;
-}
-
-.playlist-heading {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 21px;
-    padding-top: 14px;
-    border-top: 1px solid #eee6dc;
-}
-
-.playlist-heading span:last-child {
-    color: #a09285;
-    font-size: 9px;
-    letter-spacing: 0;
-}
-
-.music-playlist {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    margin-top: 9px;
-    max-height: 180px;
-    overflow-y: auto;
-}
-
-.music-track {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    padding: 9px 10px;
-    border: none;
-    border-radius: 7px;
-    background: transparent;
-    text-align: left;
-    cursor: pointer;
-    color: #342f2a;
-}
-
-.music-track:hover,
-.music-track.active {
-    background: #f8eee8;
-}
-
-.music-track-number {
-    width: 20px;
-    color: #a09285;
-    font-size: 10px;
-}
-
-.music-track-copy {
-    flex: 1;
-    min-width: 0;
-}
-
-.music-track-copy strong {
-    display: block;
-    font-size: 11px;
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.music-track-copy small {
-    display: block;
-    margin-top: 3px;
-    font-size: 9px;
-    color: #9a8d81;
-}
-
-.music-track-duration {
-    color: #9a8d81;
-    font-size: 9px;
-}
-
-.music-empty {
-    padding: 12px 4px;
-    color: #8c8176;
-    font-size: 11px;
-}
-
-@media(max-width: 500px) {
-    .focus-player {
-        padding: 15px;
-    }
-
-    .player-main {
-        gap: 11px;
-        flex-wrap: wrap;
-    }
-
-    .album-art {
-        width: 62px;
-        height: 62px;
-    }
-
-    .track-details {
-        flex-basis: calc(100% - 80px);
-    }
-
-    .player-controls {
-        width: 100%;
-        justify-content: center;
-        margin-top: 8px;
-    }
-}
-
-@media(max-width:600px){
- .page-shell{padding:17px 13px 30px}
- .topbar{gap:14px;flex-wrap:wrap}
- .top-nav{gap:17px}
- .hero-rank{padding:17px 14px;margin-top:16px}
- .rank-main{gap:12px}
- .rank-art-wrap{width:105px;height:105px;flex-basis:105px}
- .rank-art{width:100px;height:100px}
- .rank-details h1{font-size:30px}
- .rank-stats{gap:15px;margin-top:11px}
- .rank-stats strong{font-size:17px}
- .rank-stats span{font-size:7px}
- .progression-section{margin-top:29px}
- .section-heading h2{font-size:23px}
- .ladder-item{grid-template-columns:39px minmax(0,1fr) auto;gap:9px;padding:9px 10px}
- .ladder-image-wrap{width:38px;height:38px}
- .ladder-image{width:36px;height:36px}
- .ladder-name{font-size:13px}
- .ladder-meta{font-size:8px}
- .ladder-status{min-width:82px}
- .ladder-status strong{font-size:10px}
- .ladder-status span{font-size:8px}
-}
-@media(max-width:370px){
- .rank-art-wrap{width:84px;flex-basis:84px}
- .rank-art{width:82px;height:82px}
- .rank-details h1{font-size:26px}
- .rank-stats{gap:9px}
-}
-
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--line:#30343d;--text:#f4f3ef;--muted:#9b9da5;--orange:#ff6b35;--yellow:#ffd166;--green:#83d483}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#392117 0,transparent 28%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#14161a;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:30px;flex-shrink:0}
+.brand{font:900 30px 'Barlow Condensed';letter-spacing:1px}.brand span{color:var(--orange)}.brand small{display:block;color:var(--muted);font:600 10px 'DM Sans';letter-spacing:2px;margin-top:-2px}
+.nav-label{color:#737781;font-size:10px;font-weight:800;letter-spacing:2px;margin:0 12px 10px}.nav{display:grid;gap:7px}.nav a{padding:12px 13px;border-radius:10px;color:#aeb0b7;font-weight:700;font-size:13px;display:flex;gap:12px;align-items:center}.nav a:hover,.nav a.active{background:#29221f;color:#fff}.nav a.active{border:1px solid #6d3826;box-shadow:inset 3px 0 var(--orange)}.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;background:linear-gradient(140deg,#302019,#1d1d22);border:1px solid #563323;border-radius:14px;padding:15px}.sidebar-bottom b{font:800 19px 'Barlow Condensed';display:block}.sidebar-bottom p{font-size:11px;color:var(--muted);line-height:1.5}.sidebar-bottom strong{color:var(--yellow)}
+.main{flex:1;min-width:0;padding:30px 36px 50px;max-width:1500px;margin:0 auto;width:100%}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:16px}.eyebrow{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.page-title{font:900 clamp(32px,4vw,48px)/.95 'Barlow Condensed';text-transform:uppercase;margin:5px 0}.sub{color:var(--muted);font-size:13px}.user-chip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px 13px;border-radius:30px;font-size:12px;font-weight:700}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),var(--yellow));color:#21130d;font-weight:900}
+.grid{display:grid;gap:16px}.card{background:linear-gradient(145deg,#1d2026,#17191e);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.card-title{font:800 21px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px}.muted{color:var(--muted)}.stat{font:900 34px 'Barlow Condensed';margin-top:8px}.stat-label{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:30px;background:#2a211c;color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}.bar{height:9px;background:#30333b;border-radius:20px;overflow:hidden}.bar>i{height:100%;display:block;background:linear-gradient(90deg,var(--orange),var(--yellow));border-radius:20px;transition:width .35s}
+.rank-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-bottom:16px}.rank-showcase{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;gap:24px;background:radial-gradient(circle at 20% 50%,#56301f 0,transparent 48%),linear-gradient(140deg,#24262d,#17191e)}.rank-emblem{width:175px;height:175px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#33251e 0 43%,#4a2a1c 44% 56%,#24262d 57%);border:1px solid #87502f;box-shadow:0 0 45px #ff6b3520,inset 0 0 25px #ffb05a18;font-size:82px}.rank-info{min-width:0}.rank-name{font:900 clamp(35px,5vw,58px)/.9 'Barlow Condensed';text-transform:uppercase;margin:9px 0;color:var(--yellow)}.rank-caption{color:var(--muted);font-size:12px;line-height:1.6;max-width:360px}.progress-card{display:flex;flex-direction:column;justify-content:space-between}.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress-big{font:900 48px 'Barlow Condensed';margin:12px 0 2px}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:10px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.metric{background:#20232a;border:1px solid var(--line);border-radius:12px;padding:15px}.metric .stat{font-size:28px}.ladder{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:10px;margin-top:16px}.rank-step{background:#20232a;border:1px solid var(--line);border-radius:12px;padding:13px 10px;text-align:center;opacity:.58}.rank-step.done{opacity:1;border-color:#66503a}.rank-step.current{opacity:1;background:#30221c;border-color:var(--orange);box-shadow:0 0 0 1px #ff6b3522}.rank-icon{font-size:27px;margin-bottom:7px}.rank-step b{display:block;font:800 16px 'Barlow Condensed';text-transform:uppercase}.rank-step small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.rank-step.current small{color:var(--yellow)}
+@media(max-width:950px){.rank-hero{grid-template-columns:1fr}.ladder{grid-template-columns:repeat(4,minmax(110px,1fr))}}@media(max-width:650px){.app{display:block}.sidebar{width:auto;padding:12px 14px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{display:inline-block;font-size:25px}.brand small{display:none}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto;margin-top:12px}.nav a{white-space:nowrap;padding:9px 11px;font-size:11px}.main{padding:22px 14px 40px}.topbar{align-items:flex-start}.user-chip{font-size:0}.user-chip .avatar{font-size:12px}.rank-showcase{display:block;text-align:center;padding:24px 16px}.rank-emblem{margin:0 auto 20px;width:145px;height:145px;font-size:65px}.rank-caption{margin:auto}.metrics{grid-template-columns:1fr 1fr}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<main class="page-shell">
-  <header class="topbar">
-    <a class="brand" href="dashboard.html">focus<span>.</span></a>
-    <nav class="top-nav">
-      <a href="index.html">Dashboard</a>
-      <a href="leaderboard.html">Leaderboard</a>
-      <a class="active" href="rank.html">Rank</a>
-    </nav>
-  </header>
-
-  <div id="notice" class="notice" role="status">Loading rank…</div>
-  <!-- FOCUS MUSIC PLAYER -->
-<section class="focus-player" id="focusMusic">
-
-    <div class="player-heading">
-        <div>
-            <span class="player-label">FOCUS AUDIO</span>
-            <h2>Study music</h2>
-        </div>
-        <span class="pro-badge">PRO</span>
-    </div>
-
-    <div id="musicLoading" class="music-message">
-        Loading music...
-    </div>
-
-    <!-- Locked state for free users -->
-    <div id="musicLocked" class="music-locked" hidden>
-        <span class="lock-icon">♫</span>
-        <div>
-            <strong>Focus Music is locked</strong>
-            <p>Upgrade to Pro to listen while studying.</p>
-        </div>
-    </div>
-
-    <!-- Actual player -->
-    <div id="musicContent" hidden>
-
-        <div class="player-main">
-
-            <div class="album-art">
-                <img id="musicCover" src="" alt="Album artwork" hidden>
-                <span id="musicCoverFallback">♫</span>
-            </div>
-
-            <div class="track-details">
-                <span class="now-playing">NOW PLAYING</span>
-                <h3 id="musicTitle">Choose a track</h3>
-                <p id="musicArtist">Focus Music</p>
-            </div>
-
-            <div class="player-controls">
-                <button id="musicPrev" aria-label="Previous track">⏮</button>
-                <button id="musicPlay" class="play-button" aria-label="Play">▶</button>
-                <button id="musicNext" aria-label="Next track">⏭</button>
-            </div>
-
-        </div>
-
-        <div class="music-timeline">
-            <span id="musicCurrentTime">0:00</span>
-            <input id="musicSeek" type="range"
-                   min="0" max="1000" value="0">
-            <span id="musicDuration">0:00</span>
-        </div>
-
-        <div class="music-bottom">
-            <span id="musicStatus">Ready to play</span>
-
-            <div class="volume-control">
-                <span>♪</span>
-                <input id="musicVolume" type="range"
-                       min="0" max="1" step="0.01" value="0.7">
-            </div>
-        </div>
-
-        <div class="playlist-heading">
-            <span>PLAYLIST</span>
-            <span id="musicTrackCount">0 tracks</span>
-        </div>
-
-        <div id="musicPlaylist" class="music-playlist"></div>
-
-    </div>
-
-    <audio id="focusAudio" preload="metadata"></audio>
-
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html">FOCUS<span>.</span><small>PLAY YOUR DAY</small></a>
+  <div><p class="nav-label">MAIN MENU</p><nav class="nav">
+    <a href="dashboard.html"><span class="ico">▦</span>Dashboard</a>
+    <a class="active" href="rank.html"><span class="ico">🏆</span>My Rank</a>
+    <a href="leaderboard.html"><span class="ico">⚡</span>Leaderboard</a>
+    <a href="chat.html"><span class="ico">💬</span>Community</a>
+  </nav></div>
+  <div class="sidebar-bottom"><span class="pill">DAILY QUEST</span><b>4 HOURS OF FOCUS</b><p>Complete today's challenge and earn bonus progress.</p><div class="bar"><i style="width:42%"></i></div><p><strong>1h 40m</strong> / 4h completed</p></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">YOUR PROGRESSION</div><h1 class="page-title">MY RANK</h1><div class="sub">Earn your place. Stay consistent. Become unstoppable.</div></div><div class="user-chip"><span class="avatar" id="userAvatar">P</span><span id="userName">PLAYER</span></div></header>
+<section class="rank-hero">
+  <div class="card rank-showcase">
+    <div class="rank-emblem" id="rankEmblem">🥉</div>
+    <div class="rank-info"><span class="pill">CURRENT TIER</span><div class="rank-name" id="currentRankName">BRONZE</div><div class="rank-caption" id="rankDescription">Your journey starts here. Build a steady focus habit and climb the ranks.</div><p class="muted" style="font-size:11px;margin-top:16px">TOTAL FOCUS TIME</p><div class="stat" id="totalHours">0.0h</div></div>
+  </div>
+  <div class="card progress-card">
+    <div><div class="progress-head"><div><div class="eyebrow">NEXT LEVEL</div><h2 class="card-title" id="nextRankName">SILVER</h2></div><span class="pill" id="progressPercent">0% COMPLETE</span></div><div class="progress-big" id="hoursRemaining">20.0h</div><div class="sub">focus hours remaining to reach your next rank</div></div>
+    <div><div class="bar"><i id="rankProgress" style="width:0%"></i></div><div class="progress-meta"><span id="progressCurrent">0h earned</span><span id="progressTarget">20h target</span></div></div>
+  </div>
 </section>
-  <section class="hero-rank">
-    <div class="rank-main">
-      <div class="rank-art-wrap">
-        <img id="rankImage" class="rank-art" src="assets/ranks/bronze.png" alt="Bronze rank emblem">
-        <span id="rankFallback" class="rank-fallback" hidden>BR</span>
-      </div>
-      <div class="rank-details">
-        <p class="rank-overline">YOUR CURRENT RANK</p>
-        <h1 id="currentRankName">BRONZE</h1>
-        <div class="rank-stats">
-          <div><strong id="totalHours">0.0h</strong><span>STUDY HOURS</span></div>
-          <div><strong id="sessionCount">0</strong><span>SESSIONS</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="rank-progress">
-      <div class="progress-heading">
-        <span id="progressCaption">Progress to Silver</span>
-        <strong id="progressPercent">0%</strong>
-      </div>
-      <div class="progress-track"><div id="rankProgress" class="progress-fill"></div></div>
-      <div class="progress-foot">
-        <span id="progressCurrent">0h completed</span>
-        <strong id="progressRemaining">20h to Silver</strong>
-      </div>
-    </div>
-  </section>
-
-  <section class="progression-section">
-    <div class="section-heading">
-      <h2>All ranks</h2>
-      <span>800 hours to Conqueror</span>
-    </div>
-    <div id="rankLadder" class="rank-ladder"></div>
-  </section>
-</main>
+<section class="metrics">
+  <div class="metric"><div class="stat-label">COMPLETED SESSIONS</div><div class="stat" id="sessionCount">0</div></div>
+  <div class="metric"><div class="stat-label">FOCUS HOURS</div><div class="stat" id="focusHoursMetric">0.0h</div></div>
+  <div class="metric"><div class="stat-label">NEXT RANK</div><div class="stat" id="nextRankMetric" style="font-size:23px">SILVER</div></div>
+</section>
+<section class="card">
+  <div class="eyebrow">THE RANK ROAD</div><h2 class="card-title">CLIMB THE LADDER</h2><div class="sub">Every completed focus session moves you closer to the top.</div>
+  <div class="ladder" id="rankLadder"></div>
+  <p id="status" class="muted" style="font-size:11px;margin:16px 0 0">Loading your progress...</p>
+</section>
+</main></div>
 <script>
-const API_BASE = window.FOCUS_API_BASE || "https://focusbackend-aqdw.onrender.com/api";
-const token = sessionStorage.getItem("token") || localStorage.getItem("token");
+const API_BASE="https://focusbackend-aqdw.onrender.com/api";
+const token=localStorage.getItem("token")||sessionStorage.getItem("token");
+const displayName=localStorage.getItem("userName")||sessionStorage.getItem("userName")||"PLAYER";
+document.getElementById("userName").textContent=displayName;
+document.getElementById("userAvatar").textContent=(displayName[0]||"P").toUpperCase();
 
-const RANKS = [
-  {key:"bronze",name:"Bronze",short:"BR",threshold:0,image:"assets/ranks/bronze.png"},
-  {key:"silver",name:"Silver",short:"SI",threshold:20,image:"assets/ranks/silver.png"},
-  {key:"gold",name:"Gold",short:"GO",threshold:60,image:"assets/ranks/gold.png"},
-  {key:"platinum",name:"Platinum",short:"PL",threshold:150,image:"assets/ranks/platinum.png"},
-  {key:"ace1",name:"Ace I",short:"A1",threshold:300,image:"assets/ranks/ace-1.png"},
-  {key:"ace2",name:"Ace II",short:"A2",threshold:500,image:"assets/ranks/ace-2.png"},
-  {key:"conqueror",name:"Conqueror",short:"CQ",threshold:800,image:"assets/ranks/conqueror.png"}
+const ranks=[
+ {name:"Bronze",hours:0,icon:"🥉",description:"Your journey starts here. Build a steady focus habit and climb the ranks."},
+ {name:"Silver",hours:20,icon:"🥈",description:"You're building momentum. Keep showing up and sharpening your focus."},
+ {name:"Gold",hours:60,icon:"🥇",description:"A strong focus habit is taking shape. You're becoming a serious player."},
+ {name:"Platinum",hours:150,icon:"💠",description:"Elite consistency. Your dedication is starting to separate you from the crowd."},
+ {name:"Ace I",hours:300,icon:"🛡️",description:"You're among the most dedicated players. Keep pushing your limits."},
+ {name:"Ace II",hours:500,icon:"⚔️",description:"Exceptional discipline. Only the most consistent players reach this tier."},
+ {name:"Conqueror",hours:800,icon:"👑",description:"The highest tier. You've conquered distraction through relentless focus."}
 ];
-
-const $ = id => document.getElementById(id);
-const hoursText = n => `${n.toFixed(1)}h`;
-
-function currentRankIndex(hours) {
-  let result = 0;
-  RANKS.forEach((rank, i) => { if (hours >= rank.threshold) result = i; });
-  return result;
+function getSessionSeconds(s){
+ const direct=Number(s.durationSeconds??s.focusSeconds??s.duration??0);
+ if(direct>0)return direct;
+ if(s.startTime&&s.endTime)return Math.max(0,(new Date(s.endTime)-new Date(s.startTime))/1000);
+ return 0;
 }
-
-function showRankImage(img, fallback, rank) {
-  img.onerror = () => { img.style.display = "none"; fallback.hidden = false; fallback.textContent = rank.short; };
-  img.onload = () => { img.style.display = "block"; fallback.hidden = true; };
-  img.src = rank.image;
-  img.alt = `${rank.name} rank`;
+function isFocusSession(s){
+ const mode=String(s.mode||"").toLowerCase();
+ return !mode.includes("break") && s.status!=="failed" && s.status!=="cancelled";
 }
-
-function renderLadder(hours, currentIndex) {
-  const root = $("rankLadder");
-  root.replaceChildren();
-
-  RANKS.forEach((rank, index) => {
-    const current = index === currentIndex;
-    const completed = index < currentIndex;
-    const nextThreshold = RANKS[index + 1]?.threshold;
-
-    const item = document.createElement("article");
-    item.className = `ladder-item${current ? " current" : ""}${completed ? " completed" : ""}`;
-
-    const imageWrap = document.createElement("div");
-    imageWrap.className = "ladder-image-wrap";
-    const img = document.createElement("img");
-    img.className = "ladder-image";
-    img.src = rank.image;
-    img.alt = `${rank.name} rank`;
-    img.onerror = () => {
-      img.remove();
-      const fallback = document.createElement("span");
-      fallback.className = "ladder-fallback";
-      fallback.textContent = rank.short;
-      imageWrap.appendChild(fallback);
-    };
-    imageWrap.appendChild(img);
-
-    const info = document.createElement("div");
-    const name = document.createElement("div");
-    name.className = "ladder-name";
-    name.textContent = rank.name;
-    const threshold = document.createElement("div");
-    threshold.className = "ladder-meta";
-    threshold.textContent = `${rank.threshold}h required`;
-    info.append(name, threshold);
-
-    const status = document.createElement("div");
-    status.className = "ladder-status";
-    const strong = document.createElement("strong");
-    const sub = document.createElement("span");
-
-    if (completed) {
-      strong.textContent = "Unlocked";
-      sub.textContent = "Completed";
-    } else if (current) {
-      strong.textContent = "Current";
-      sub.textContent = "Your rank";
-    } else {
-      strong.textContent = `${hoursText(Math.max(0, rank.threshold - hours))} left`;
-      sub.textContent = "To unlock";
-    }
-    status.append(strong, sub);
-    item.append(imageWrap, info, status);
-    root.appendChild(item);
-  });
+function render(hours,count){
+ const index=Math.max(0,ranks.reduce((acc,r,i)=>hours>=r.hours?i:acc,0));
+ const current=ranks[index],next=ranks[index+1];
+ const lower=current.hours,upper=next?next.hours:current.hours;
+ const progress=next?Math.max(0,Math.min(100,((hours-lower)/(upper-lower))*100)):100;
+ document.getElementById("rankEmblem").textContent=current.icon;
+ document.getElementById("currentRankName").textContent=current.name.toUpperCase();
+ document.getElementById("rankDescription").textContent=current.description;
+ document.getElementById("totalHours").textContent=hours.toFixed(1)+"h";
+ document.getElementById("focusHoursMetric").textContent=hours.toFixed(1)+"h";
+ document.getElementById("sessionCount").textContent=count;
+ document.getElementById("nextRankName").textContent=next?next.name.toUpperCase():"MAX RANK";
+ document.getElementById("nextRankMetric").textContent=next?next.name.toUpperCase():"MAX";
+ document.getElementById("progressPercent").textContent=Math.round(progress)+"% COMPLETE";
+ document.getElementById("rankProgress").style.width=progress+"%";
+ document.getElementById("hoursRemaining").textContent=next?Math.max(0,upper-hours).toFixed(1)+"h":"MAX";
+ document.getElementById("progressCurrent").textContent=hours.toFixed(1)+"h earned";
+ document.getElementById("progressTarget").textContent=next?upper+"h target":"Top rank achieved";
+ document.getElementById("rankLadder").innerHTML=ranks.map((r,i)=>`<div class="rank-step ${i<index?"done":""} ${i===index?"current":""}"><div class="rank-icon">${r.icon}</div><b>${r.name}</b><small>${r.hours}h required</small></div>`).join("");
 }
-
-function render(totalSeconds, sessions) {
-  const hours = totalSeconds / 3600;
-  const index = currentRankIndex(hours);
-  const rank = RANKS[index];
-  const next = RANKS[index + 1];
-
-  $("currentRankName").textContent = rank.name.toUpperCase();
-  $("totalHours").textContent = hoursText(hours);
-  $("sessionCount").textContent = sessions.length.toLocaleString("en-IN");
-  showRankImage($("rankImage"), $("rankFallback"), rank);
-
-  if (!next) {
-    $("progressCaption").textContent = "Maximum rank";
-    $("progressPercent").textContent = "100%";
-    $("rankProgress").style.width = "100%";
-    $("progressCurrent").textContent = `${hoursText(hours)} total`;
-    $("progressRemaining").textContent = "Conqueror unlocked";
-  } else {
-    const span = next.threshold - rank.threshold;
-    const earned = Math.max(0, hours - rank.threshold);
-    const remaining = Math.max(0, next.threshold - hours);
-    const percent = Math.min(100, Math.max(0, earned / span * 100));
-
-    $("progressCaption").textContent = `Next: ${next.name}`;
-    $("progressPercent").textContent = `${Math.floor(percent)}%`;
-    $("rankProgress").style.width = `${percent}%`;
-    $("progressCurrent").textContent = `${hoursText(earned)} completed`;
-    $("progressRemaining").textContent = `${hoursText(remaining)} remaining`;
-  }
-
-  renderLadder(hours, index);
+async function loadProgress(){
+ try{
+  if(!token)throw new Error("Please log in to view your rank.");
+  const response=await fetch(`${API_BASE}/study-sessions`,{headers:{Authorization:`Bearer ${token}`}});
+  if(!response.ok)throw new Error(`Study sessions API returned ${response.status}`);
+  const payload=await response.json();
+  const sessions=Array.isArray(payload)?payload:(payload.sessions||payload.data||[]);
+  const focus=sessions.filter(isFocusSession);
+  const seconds=focus.reduce((sum,s)=>sum+getSessionSeconds(s),0);
+  render(seconds/3600,focus.length);
+  document.getElementById("status").textContent="Progress synced with your Focus account.";
+ }catch(error){
+  render(0,0);
+  document.getElementById("status").textContent=error.message+" Make sure GET /api/study-sessions returns your authenticated sessions.";
+ }
 }
-
-async function loadRankData() {
-  const notice = $("notice");
-
-  if (!token) {
-    notice.className = "notice error";
-    notice.textContent = "Please log in to view your rank.";
-    return;
-  }
-
-  try {
-    const response = await fetch(`${API_BASE}/study-sessions`, {
-      headers: {Authorization:`Bearer ${token}`, "Content-Type":"application/json"}
-    });
-
-    if (response.status === 401) throw new Error("Session expired. Please log in again.");
-    if (!response.ok) throw new Error("Could not load study data.");
-
-    const data = await response.json();
-    const all = Array.isArray(data) ? data : (data.sessions || []);
-    const focusSessions = all.filter(session =>
-      String(session.mode || "").toLowerCase() !== "short break" &&
-      Number(session.durationSeconds) > 0
-    );
-
-    const totalSeconds = focusSessions.reduce((sum, session) => {
-      const value = Number(session.durationSeconds);
-      return sum + (Number.isFinite(value) && value > 0 ? value : 0);
-    }, 0);
-
-    render(totalSeconds, focusSessions);
-    notice.textContent = "";
-    notice.className = "notice";
-  } catch (error) {
-    console.error("Rank page error:", error);
-    notice.className = "notice error";
-    notice.textContent = error.message || "Unable to load rank.";
-  }
-}
-
-loadRankData();
+render(0,0);loadProgress();
 </script>
-</body></html>
+</body>
+</html>
