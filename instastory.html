@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus — Today's Status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+/* Place your anime image at: assets/anime-background.jpg (relative to this HTML file). */
+:root{--ink:#ffffff;--muted:#85827d;--paper:#f2f0eb;--accent:#ffffff;--line:#dedbd4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#e6e3dd;color:var(--ink);font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.shell{width:min(100%,520px);display:flex;flex-direction:column;align-items:center;gap:16px}
+.toolbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}.hint{font:500 10px 'DM Mono',monospace;letter-spacing:1.5px;color:#77736c;text-transform:uppercase}
+.actions{display:flex;gap:8px}button{border:0;border-radius:99px;padding:11px 16px;font:700 11px 'DM Sans';cursor:pointer}#refresh{background:#fff;color:#333;border:1px solid #d8d4cc}#save{background:var(--ink);color:rgb(43, 43, 43)}button:disabled{opacity:.55;cursor:wait}
+.story{width:100%;aspect-ratio:9/16;background:linear-gradient(180deg,rgba(17, 17, 17, 0.88),rgba(211, 211, 211, 0.315)),url('assets/anime-background.png') center/cover no-repeat var(--paper);position:relative;overflow:hidden;padding:9.2% 8.3%;display:flex;flex-direction:column;box-shadow:0 18px 55px #24211b22}
+.story:before{content:"";position:absolute;width:75%;aspect-ratio:1;border:1px solid #e6e1d8;border-radius:50%;top:-23%;right:-34%}.story:after{content:"";position:absolute;width:55%;aspect-ratio:1;border:1px solid #e6e1d8;border-radius:50%;bottom:-17%;left:-25%}.story>*{position:relative;z-index:1}
+.brandrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:5.5%}.brand{font:800 18px 'Manrope';letter-spacing:-1px}.brand span{color:var(--accent)}.brandtag{font:500 8px 'DM Mono';letter-spacing:1.5px;color:#858078}
+.date{margin-top:12%;font:500 10px 'DM Mono';letter-spacing:2px;color:var(--accent);text-transform:uppercase}.kicker{margin-top:3%;font:700 clamp(32px,8vw,47px)/.98 'Manrope';letter-spacing:-2px;text-transform:uppercase}.kicker em{font-style:normal;color:var(--accent)}.lead{margin-top:4%;font-size:12px;color:#ffffff;line-height:1.6;max-width:85%}
+.hero{margin-top:12%;padding:8% 7%;background:#1c1c1b;color:#f7f4ed;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff17;border-radius:50%;right:-55px;top:-70px}.hero-label{font:500 9px 'DM Mono';letter-spacing:2px;color:#b5b0a7}.bigtime{font:800 clamp(56px,15vw,82px)/.95 'Manrope';letter-spacing:-5px;margin-top:6%;white-space:nowrap}.bigtime small{font:600 17px 'Manrope';letter-spacing:-.5px;color:#c2bdb4}.hero-sub{font-size:10px;color:#aaa59c;margin-top:7%}.goal{margin-top:8%;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#d7d2c9}.goal strong{font:500 10px 'DM Mono';color:#fff}.track{height:4px;background:#494744;margin-top:3%;overflow:hidden}.track i{height:100%;width:0;display:block;background:var(--accent);transition:width .3s}
+.stats{display:grid;grid-template-columns:1fr;gap:0;margin-top:10%;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stat{padding:6% 0}.stat-label{font:500 8px 'DM Mono';letter-spacing:1.5px;color:#ffffff}.stat-value{font:800 clamp(26px,7vw,36px)/1.1 'Manrope';letter-spacing:-1.5px;margin-top:8%}.stat-note{font-size:9px;color:#ffffff;margin-top:4%}
+.subject{margin-top:9%;display:flex;justify-content:space-between;align-items:end;gap:12px}.subject-label{font:500 8px 'DM Mono';letter-spacing:1.5px;color:#ffffff}.subject-name{font:700 17px 'Manrope';margin-top:7px;letter-spacing:-.4px}.subject-time{font:600 11px 'DM Mono';color:var(--accent);white-space:nowrap}
+.quote{margin-top:auto;padding-top:9%;font:600 clamp(17px,4.6vw,22px)/1.25 'Manrope';letter-spacing:-.5px;max-width:92%}.quote span{color:var(--accent)}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:9%;padding-top:5%;border-top:1px solid var(--line);font:500 8px 'DM Mono';letter-spacing:1.2px;color:#88837b}
+.status{width:100%;min-height:16px;text-align:center;font-size:11px;color:#706c65}.status.error{color:#b34a2b}
+@media(min-width:700px){.story{max-width:450px}.shell{width:450px}}@media(max-width:380px){body{padding:12px 8px}.toolbar .hint{font-size:8px}.story{padding:8%}.kicker{font-size:34px}.bigtime{font-size:58px}}
+</style>
+</head>
+<body><div class="shell">
+<div class="toolbar"><div class="hint">FOCUS / DAILY RECAP</div><div class="actions"><button id="refresh" type="button">↻ Refresh</button><button id="save" type="button">↓ Save story</button></div></div>
+<article class="story" id="story">
+<div class="brandrow"><div class="brand">FOCUS<span>.</span></div><div class="brandtag">DAILY RECAP</div></div>
+<div class="date" id="todayDate">TODAY · LOADING</div>
+<div class="kicker">NEVER<br>GIVE<em> UP.</em></div>
+<div class="lead" id="greeting">I don't know how I'll feel when I'm dead, but I don't want to regret the way I lived</div>
+<section class="hero"><div class="hero-label">TOTAL FOCUS TIME</div><div class="bigtime" id="focusTime">0<small>h</small> 00<small>m</small></div><div class="hero-sub" id="focusCaption">Never give up.</div><div class="goal"><span>DAILY GOAL · 4 HOURS</span><strong id="goalPercent">0%</strong></div><div class="track"><i id="goalBar"></i></div></section>
+<section class="stats">
+<div class="stat"><div class="stat-label">SESSIONS COMPLETED</div><div class="stat-value" id="sessionCount">0</div><div class="stat-note">focus sessions today</div></div>
+
+</section>
+<section class="subject"><div><div class="subject-label">MAIN SUBJECT TODAY</div><div class="subject-name" id="topSubject">—</div></div><div class="subject-time" id="subjectTime">0 min</div></section>
+<div class="quote" id="closingLine">Consistency is more important than <span>perfection.</span></div>
+<div class="footer"><span>SHOW UP. LOCK IN.</span><span id="footerDate">FOCUS.APP</span></div>
+</article><div class="status" id="status">Loading today's study sessions…</div>
+</div>
+<script>
+(() => {
+  const API_BASE = "https://focusbackend-aqdw.onrender.com/api";
+  const DAILY_GOAL_SECONDS = 4 * 60 * 60;
+  const statusEl = document.getElementById("status");
+  const saveButton = document.getElementById("save");
+  function getToken(){return localStorage.getItem("token")||sessionStorage.getItem("token")||localStorage.getItem("authToken")||sessionStorage.getItem("authToken")||""}
+  function dayKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+  function dateOf(v){const d=new Date(v);return Number.isNaN(d.getTime())?null:d}
+  function sessionsFrom(p){
+    if(Array.isArray(p))return p;
+    for(const k of ["sessions","studySessions","results"])if(Array.isArray(p?.[k]))return p[k];
+    if(Array.isArray(p?.data))return p.data;
+    if(Array.isArray(p?.data?.sessions))return p.data.sessions;
+    if(Array.isArray(p?.data?.studySessions))return p.data.studySessions;
+    return [];
+  }
+  function isBreak(s){return String(s.mode||"").toLowerCase().includes("break")}
+  function completed(s){return !s.status||!["failed","cancelled","canceled","incomplete","active","running"].includes(String(s.status).toLowerCase())}
+  function duration(s){const n=Number(s.durationSeconds);if(Number.isFinite(n)&&n>0)return n;const a=dateOf(s.startTime),b=dateOf(s.endTime);return a&&b&&b>a?(b-a)/1000:0}
+  function prettyTime(sec){const m=Math.floor(sec/60),h=Math.floor(m/60);return `${h}<small>h</small> ${String(m%60).padStart(2,"0")}<small>m</small>`}
+  function render(sessions){
+    const now=new Date(),key=dayKey(now);
+    const today=sessions.filter(s=>{const d=dateOf(s.startTime||s.createdAt);return d&&dayKey(d)===key&&!isBreak(s)&&completed(s)});
+    const seconds=today.reduce((a,s)=>a+duration(s),0),count=today.filter(s=>duration(s)>0).length;
+    const percent=Math.min(100,Math.round(seconds/DAILY_GOAL_SECONDS*100));
+    const subjects={};today.forEach(s=>{const name=String(s.subject||"Other").trim()||"Other";subjects[name]=(subjects[name]||0)+duration(s)});
+    const top=Object.entries(subjects).sort((a,b)=>b[1]-a[1])[0];
+    document.getElementById("todayDate").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase();
+    document.getElementById("footerDate").textContent=`FOCUS.APP · ${key}`;
+    document.getElementById("focusTime").innerHTML=prettyTime(seconds);
+    document.getElementById("sessionCount").textContent=count;
+    document.getElementById("goalPercent").textContent=percent+"%";
+    document.getElementById("goalBar").style.width=percent+"%";
+    document.getElementById("topSubject").textContent=top?top[0]:"No subject yet";
+    document.getElementById("subjectTime").textContent=top?Math.round(top[1]/60)+" min":"—";
+    document.getElementById("greeting").textContent=seconds>0?"A little progress each day adds up to remarkable results.":"Your next focused session can make today count.";
+    document.getElementById("focusCaption").textContent=percent>=100?"Daily goal reached. You showed up and delivered.":"Never give up.";
+    document.getElementById("closingLine").innerHTML=percent>=100?'You set a goal. You showed up. <span>You did it.</span>':'Consistency is more important than <span>perfection.</span>';
+  }
+  async function loadToday(){
+    statusEl.classList.remove("error");
+    if(!getToken()){statusEl.textContent="Login token not found. Sign in first, then refresh this page.";statusEl.classList.add("error");return}
+    statusEl.textContent="Updating your daily recap…";
+    try{
+      const res=await fetch(`${API_BASE}/study-sessions`,{headers:{"Accept":"application/json","Authorization":`Bearer ${getToken()}`}});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok)throw new Error(data.message||`Request failed (${res.status})`);
+      render(sessionsFrom(data));statusEl.textContent="Today's recap is up to date.";
+    }catch(e){statusEl.textContent=`${e.message} — check GET /api/study-sessions.`;statusEl.classList.add("error")}
+  }
+  document.getElementById("refresh").addEventListener("click",loadToday);
+  saveButton.addEventListener("click",async()=>{
+    if(typeof html2canvas!=="function"){statusEl.textContent="Story export library could not load. Check your internet connection.";statusEl.classList.add("error");return}
+    saveButton.disabled=true;saveButton.textContent="Preparing…";
+    try{
+      const canvas=await html2canvas(document.getElementById("story"),{scale:2,backgroundColor:"#f2f0eb",useCORS:true});
+      const a=document.createElement("a");a.download=`focus-today-${dayKey(new Date())}.png`;a.href=canvas.toDataURL("image/png");a.click();
+      statusEl.textContent="Your Instagram Story image is ready.";
+    }catch(e){statusEl.textContent="Could not export the story. Try taking a screenshot instead.";statusEl.classList.add("error")}
+    finally{saveButton.disabled=false;saveButton.textContent="↓ Save story"}
+  });
+  loadToday();
+})();
+</script></body></html>
