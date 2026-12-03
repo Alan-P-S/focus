@@ -4,6 +4,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111318"><title>Focus — Player Dashboard</title>
 <link rel="manifest" href="/manifest.json">
+<script src="https://unpkg.com/ml5@1/dist/ml5.js"></script>
+
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#111318;--panel:#1b2029;--panel2:#151a22;--line:#333c49;--text:#f4f5f7;--muted:#9ba5b4;--orange:#ff914d;--yellow:#ffd166;--green:#65d6a0;--blue:#75baff}
@@ -46,37 +48,993 @@
 <section class="panel history"><div class="head"><h2>🗂 Mission history</h2><span class="kicker" id="historyCount">RECENT SESSIONS</span></div><div id="sessionHistory" class="history-list"><div class="empty">📚<b>No missions completed yet</b><small>Complete your first focus session to build your record.</small></div></div></section>
 <footer>FOCUS ON PROGRESS, NOT PERFECTION · KEEP SHOWING UP</footer>
 </div>
+<video id="video" width="640" height="480" autoplay playsinline style="display: none;"></video>
+  <canvas id="canvas" width="640" height="480"></canvas>
 <script>
-const API="https://focusbackend-aqdw.onrender.com/api/study-sessions";
-const RANKS=[{name:"Bronze",hours:0},{name:"Silver",hours:20},{name:"Gold",hours:60},{name:"Platinum",hours:150},{name:"Ace I",hours:300},{name:"Ace II",hours:500},{name:"Conqueror",hours:800}];
-let duration=1500,remaining=1500,timerInterval=null,startTime=null,elapsedBeforeStop=0,running=false,selectedMode="Pomodoro";
-const $=id=>document.getElementById(id);
-const display=$("display"),timerCircle=$("timerCircle"),startBtn=$("startBtn"),stopBtn=$("stopBtn"),statusText=$("status");
-function token(){return sessionStorage.getItem("token")||localStorage.getItem("token")}
-function formatTime(s){return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}
-function updateDisplay(){display.textContent=formatTime(remaining);timerCircle.style.setProperty("--progress",`${duration?remaining/duration*100:0}%`)}
-function label(a,b){$("timerLabel").textContent=a;$("timerSub").textContent=b}
-$("today").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short",year:"numeric"}).toUpperCase();
-const name=sessionStorage.getItem("userName")||localStorage.getItem("userName")||"PLAYER";
-$("profileName").textContent=name.toUpperCase();$("avatarInitial").textContent=name.trim()[0]?.toUpperCase()||"F";
-$("logoutBtn").addEventListener("click",()=>{if(!confirm("Are you sure you want to logout?"))return;["token","userId","userName"].forEach(k=>{sessionStorage.removeItem(k);localStorage.removeItem(k)});location.href="login.html"});
-document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{if(running||startTime)return;document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");duration=Number(b.dataset.minutes)*60;remaining=duration;selectedMode=b.dataset.minutes==="25"?"Pomodoro":b.dataset.minutes==="50"?"Long focus":"Short break";label("READY FOR THE MISSION","Pick a subject and begin");updateDisplay()}));
-startBtn.addEventListener("click",()=>{if(running)return;if(!token()){location.href="login.html";return}if(!startTime){startTime=new Date().toISOString();elapsedBeforeStop=0}running=true;startBtn.disabled=true;stopBtn.disabled=false;label("MISSION IN PROGRESS","Stay locked in. You've got this.");statusText.textContent="Your focus session is running.";const began=Date.now()-elapsedBeforeStop*1000;timerInterval=setInterval(()=>{const elapsed=Math.floor((Date.now()-began)/1000);elapsedBeforeStop=Math.min(elapsed,duration);remaining=Math.max(0,duration-elapsed);updateDisplay();if(remaining<=0)finishSession()},250)});
-stopBtn.addEventListener("click",finishSession);
-async function finishSession(){if(!running||!startTime)return;clearInterval(timerInterval);timerInterval=null;running=false;const actual=Math.min(elapsedBeforeStop,duration),end=new Date(),subject=$("subject").value.trim()||"General Study";startBtn.disabled=false;stopBtn.disabled=true;label("MISSION COMPLETE","Your effort has been recorded");if(actual<1){statusText.textContent="No study time to save.";reset();return}
-const session={subject,mode:selectedMode,startTime,endTime:end.toISOString(),durationSeconds:actual};statusText.textContent="Saving your mission...";
-try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${token()}`},body:JSON.stringify(session)});if(r.status===401){["token","userId","userName"].forEach(k=>sessionStorage.removeItem(k));location.href="login.html";return}if(!r.ok)throw Error("Could not save session");statusText.textContent="Mission saved! Your progress has been updated.";await loadDashboard()}catch(e){console.error(e);statusText.textContent="Could not save mission. Check your backend connection."}reset()}
-function reset(){clearInterval(timerInterval);timerInterval=null;running=false;startTime=null;elapsedBeforeStop=0;remaining=duration;startBtn.disabled=false;stopBtn.disabled=true;updateDisplay();label("READY FOR THE MISSION","Pick a subject and begin")}
-function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function modeIcon(m){return({"Pomodoro":"🍅","Long focus":"🎯","Short break":"☕"})[m]||"⏱️"}
-function streakCount(arr){const days=new Set(arr.filter(s=>s.mode!=="Short break"&&Number(s.durationSeconds)>0).map(s=>new Date(s.startTime).toDateString()));let n=0,d=new Date();if(!days.has(d.toDateString()))d.setDate(d.getDate()-1);while(days.has(d.toDateString())){n++;d.setDate(d.getDate()-1)}return n}
-async function loadDashboard(){try{const t=token();if(!t){location.href="login.html";return}const r=await fetch(API,{headers:{"Authorization":`Bearer ${t}`,"Content-Type":"application/json"}});if(r.status===401){["token","userId","userName"].forEach(k=>sessionStorage.removeItem(k));location.href="login.html";return}if(!r.ok)throw Error("Failed to fetch study sessions");const data=await r.json(),sessions=Array.isArray(data)?data:(data.sessions||[]),focus=sessions.filter(s=>s.mode!=="Short break"),today=new Date().toDateString(),todaySessions=focus.filter(s=>new Date(s.startTime).toDateString()===today),seconds=todaySessions.reduce((a,s)=>a+Number(s.durationSeconds||0),0),mins=Math.floor(seconds/60),hrs=Math.floor(mins/60),rem=mins%60;
-$("studyTime").textContent=hrs?`${hrs}h ${rem}m`:`${mins}m`;$("sessionCount").textContent=todaySessions.length;$("xpToday").textContent=(mins*10).toLocaleString("en-IN");$("streakCount").innerHTML=`${streakCount(focus)} <em>days</em>`;
-const pct=Math.min(seconds/14400*100,100);$("goalProgress").style.width=pct+"%";$("goalText").textContent=Math.round(pct)+"%";const left=Math.max(0,Math.ceil((14400-seconds)/60));$("goalNote").textContent=left?`${left} minutes left to complete your daily challenge.`:"Daily challenge completed. Excellent work!";
-const lifetime=focus.reduce((a,s)=>a+Number(s.durationSeconds||0),0)/3600;let idx=0;RANKS.forEach((r,i)=>{if(lifetime>=r.hours)idx=i});$("currentRank").textContent=RANKS[idx].name;$("rankProgressText").textContent=RANKS[idx+1]?`${Math.ceil(RANKS[idx+1].hours-lifetime)}h until ${RANKS[idx+1].name}`:"Highest rank achieved!";
-$("historyCount").textContent=`${sessions.length} RECORDED SESSIONS`;if(!sessions.length){$("sessionHistory").innerHTML='<div class="empty">📚<b>No missions completed yet</b><small>Complete your first focus session to build your record.</small></div>';return}
-$("sessionHistory").innerHTML=sessions.slice(0,8).map(s=>{const d=new Date(s.startTime),sec=Number(s.durationSeconds||0),m=Math.floor(sec/60),dur=m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m} min`;return `<div class="history-item"><div class="history-left"><div class="history-icon">${modeIcon(s.mode)}</div><div class="history-info"><strong>${escapeHTML(s.subject||"General Study")}</strong><span>${escapeHTML(s.mode||"Study")} · ${d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}</span></div></div><div class="history-details"><strong>${dur}</strong><span>${d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}</span></div></div>`}).join("");
-}catch(e){console.error("Dashboard error:",e);statusText.textContent="Could not load your dashboard. Please refresh."}}
-updateDisplay();loadDashboard();
+   // ==========================================
+// FOCUS - FACE DETECTION + POMODORO DASHBOARD
+// ==========================================
+
+const API = "https://focusbackend-aqdw.onrender.com/api/study-sessions";
+
+const RANKS = [
+    { name: "Bronze", hours: 0 },
+    { name: "Silver", hours: 20 },
+    { name: "Gold", hours: 60 },
+    { name: "Platinum", hours: 150 },
+    { name: "Ace I", hours: 300 },
+    { name: "Ace II", hours: 500 },
+    { name: "Conqueror", hours: 800 }
+];
+
+// ==========================================
+// FACE DETECTION VARIABLES
+// ==========================================
+
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const ctx = canvas ? canvas.getContext("2d") : null;
+
+
+let smileCount = 0;
+let previousSmileState = false;
+
+// Automatically create the counter in the HTML
+const smileCounter = document.createElement("div");
+
+smileCounter.id = "smileCountDisplay";
+smileCounter.innerHTML = `
+    😊 Smiles: <span id="smileCountValue">0</span>
+`;
+
+smileCounter.style.cssText = `
+    font-size: 20px;
+    font-weight: bold;
+    padding: 12px;
+    margin: 10px 0;
+    color: #00ff88;
+    background: #171717;
+    border-radius: 10px;
+    text-align: center;
+`;
+
+if (canvas) {
+    canvas.insertAdjacentElement("afterend", smileCounter);
+}
+
+function updateSmileCounter() {
+    document.getElementById("smileCountValue").textContent = smileCount;
+}
+
+let faceMesh = null;
+let faces = [];
+
+let faceDetected = false;
+let isSmiling = false;
+
+let lastFaceSeenAt = 0;
+let faceWatchdog = null;
+let animationFrame = null;
+
+const FACE_TIMEOUT = 1500;
+
+function getDistance(p1, p2) {
+    return Math.hypot(
+        p2.x - p1.x,
+        p2.y - p1.y
+    );
+}
+
+// ==========================================
+// INITIALIZE CAMERA AND FACEMESH
+// ==========================================
+
+async function initFaceDetection() {
+    try {
+        if (!video || !canvas || !ctx) {
+            throw new Error("Video or canvas element not found.");
+        }
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+            throw new Error("Camera access is not supported.");
+        }
+
+        if (typeof ml5 === "undefined") {
+            throw new Error("ml5.js library is not loaded.");
+        }
+
+        // Request webcam permission
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: "user"
+            },
+            audio: false
+        });
+
+        video.srcObject = stream;
+
+        await new Promise((resolve, reject) => {
+            video.onloadedmetadata = resolve;
+            video.onerror = reject;
+        });
+
+        await video.play();
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        // Load FaceMesh
+        faceMesh = await ml5.faceMesh({
+            maxFaces: 1,
+            refineLandmarks: false
+        });
+
+        console.log("FaceMesh model loaded!");
+
+        // Start continuous face detection
+        faceMesh.detectStart(video, (results) => {
+
+            faces = results || [];
+
+            if (faces.length > 0) {
+
+                faceDetected = true;
+                lastFaceSeenAt = Date.now();
+
+                detectSmile(faces[0]);
+
+            } else {
+
+                faceDetected = false;
+                isSmiling = false;
+
+            }
+
+            updateFaceStatus();
+        });
+
+        // Watchdog: pause if fresh detections stop arriving
+        faceWatchdog = setInterval(() => {
+
+            if (
+                !lastFaceSeenAt ||
+                Date.now() - lastFaceSeenAt > FACE_TIMEOUT
+            ) {
+                faceDetected = false;
+                isSmiling = false;
+                updateFaceStatus();
+            }
+
+        }, 250);
+
+        drawFace();
+
+    } catch (error) {
+
+        console.error("Face detection initialization failed:", error);
+
+        faceDetected = false;
+
+        updateFaceStatus();
+
+        const faceStatus = document.getElementById("faceStatus");
+
+        if (faceStatus) {
+            faceStatus.textContent = "CAMERA ERROR";
+        }
+
+        // Fail closed: timer cannot accumulate without detection.
+    }
+}
+
+// ==========================================
+// SMILE DETECTION
+// ==========================================
+
+function detectSmile(face) {
+
+    if (!face.keypoints || face.keypoints.length <= 454) {
+        isSmiling = false;
+        previousSmileState = false;
+        return;
+    }
+
+    const leftMouth = face.keypoints[61];
+    const rightMouth = face.keypoints[291];
+
+    const leftCheek = face.keypoints[234];
+    const rightCheek = face.keypoints[454];
+
+    const mouthWidth = getDistance(leftMouth, rightMouth);
+    const faceWidth = getDistance(leftCheek, rightCheek);
+
+    if (!faceWidth) {
+        isSmiling = false;
+        return;
+    }
+
+    const smileRatio = mouthWidth / faceWidth;
+
+    isSmiling = smileRatio > 0.43;
+
+    // Count only when a new smile begins
+    if (isSmiling && !previousSmileState) {
+        smileCount++;
+        updateSmileCounter();
+
+        console.log("Smile detected! Total:", smileCount);
+    }
+
+    previousSmileState = isSmiling;
+}
+
+// ==========================================
+// DRAW FACE AND LANDMARKS
+// ==========================================
+
+function drawFace() {
+
+    if (!video || !canvas || !ctx) return;
+
+    if (video.readyState >= 2) {
+
+        ctx.clearRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        ctx.drawImage(
+            video,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        if (faceDetected && faces.length > 0) {
+
+            const face = faces[0];
+
+            if (face.keypoints) {
+
+                const leftMouth = face.keypoints[61];
+                const rightMouth = face.keypoints[291];
+
+                const leftCheek = face.keypoints[234];
+                const rightCheek = face.keypoints[454];
+
+                // Draw cheek points
+                ctx.fillStyle = "#00D9FF";
+
+                [leftCheek, rightCheek].forEach(point => {
+
+                    ctx.beginPath();
+
+                    ctx.arc(
+                        point.x,
+                        point.y,
+                        6,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.fill();
+
+                });
+
+                // Draw mouth points
+                ctx.fillStyle = isSmiling
+                    ? "#00FF00"
+                    : "#FF9800";
+
+                [leftMouth, rightMouth].forEach(point => {
+
+                    ctx.beginPath();
+
+                    ctx.arc(
+                        point.x,
+                        point.y,
+                        7,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.fill();
+
+                });
+
+                // Calculate smile ratio
+                const mouthWidth = getDistance(
+                    leftMouth,
+                    rightMouth
+                );
+
+                const faceWidth = getDistance(
+                    leftCheek,
+                    rightCheek
+                );
+
+                const smileRatio = faceWidth
+                    ? mouthWidth / faceWidth
+                    : 0;
+
+                // Display information
+                ctx.font = "bold 24px sans-serif";
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = "#000000";
+                ctx.fillStyle = "#FFFFFF";
+
+                const text = isSmiling
+                    ? "SMILING"
+                    : "NEUTRAL";
+
+                ctx.strokeText(text, 20, 40);
+                ctx.fillText(text, 20, 40);
+
+                ctx.font = "18px sans-serif";
+
+                const ratioText = `Smile Ratio: ${smileRatio.toFixed(2)}`;
+
+                ctx.strokeText(ratioText, 20, 75);
+                ctx.fillText(ratioText, 20, 75);
+            }
+
+        } else {
+
+            ctx.font = "bold 24px sans-serif";
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "#000000";
+            ctx.fillStyle = "#FF4444";
+
+            ctx.strokeText("NO FACE DETECTED", 20, 40);
+            ctx.fillText("NO FACE DETECTED", 20, 40);
+
+        }
+    }
+
+    animationFrame = requestAnimationFrame(drawFace);
+}
+
+// ==========================================
+// FACE STATUS
+// ==========================================
+
+function updateFaceStatus() {
+
+    const faceStatus = document.getElementById("faceStatus");
+    const previewState = document.getElementById("previewState");
+
+    if (faceDetected) {
+
+        if (faceStatus) {
+            faceStatus.textContent = isSmiling
+                ? "SMILE DETECTED"
+                : "FACE DETECTED";
+        }
+
+        if (previewState) {
+            previewState.textContent = isSmiling
+                ? "SMILING"
+                : "FACE DETECTED";
+        }
+
+    } else {
+
+        if (faceStatus) {
+            faceStatus.textContent = "NO FACE";
+        }
+
+        if (previewState) {
+            previewState.textContent = "NO FACE";
+        }
+    }
+
+    // Pause/resume information
+    if (running) {
+
+        if (!faceDetected) {
+            statusText.textContent =
+                "NO FACE DETECTED — TIMER PAUSED";
+        } else {
+            statusText.textContent =
+                "FACE DETECTED — TIMER RUNNING";
+        }
+    }
+}
+
+// ==========================================
+// POMODORO TIMER VARIABLES
+// ==========================================
+
+let duration = 1500;
+let remaining = 1500;
+
+let timerInterval = null;
+let startTime = null;
+let elapsedBeforeStop = 0;
+
+let running = false;
+let selectedMode = "Pomodoro";
+
+let lastTimerTick = 0;
+
+const $ = id => document.getElementById(id);
+
+const display = $("display");
+const timerCircle = $("timerCircle");
+const startBtn = $("startBtn");
+const stopBtn = $("stopBtn");
+const statusText = $("status");
+
+// ==========================================
+// USER INFORMATION
+// ==========================================
+
+function token() {
+    return sessionStorage.getItem("token") ||
+        localStorage.getItem("token");
+}
+
+function formatTime(seconds) {
+
+    return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+function updateDisplay() {
+
+    display.textContent = formatTime(remaining);
+
+    timerCircle.style.setProperty(
+        "--progress",
+        `${duration ? remaining / duration * 100 : 0}%`
+    );
+}
+
+function label(title, subtitle) {
+
+    $("timerLabel").textContent = title;
+    $("timerSub").textContent = subtitle;
+}
+
+$("today").textContent = new Date().toLocaleDateString(
+    "en-IN",
+    {
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    }
+).toUpperCase();
+
+const name =
+    sessionStorage.getItem("userName") ||
+    localStorage.getItem("userName") ||
+    "PLAYER";
+
+$("profileName").textContent = name.toUpperCase();
+
+$("avatarInitial").textContent =
+    name.trim()[0]?.toUpperCase() || "F";
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+$("logoutBtn").addEventListener("click", () => {
+
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    ["token", "userId", "userName"].forEach(key => {
+        sessionStorage.removeItem(key);
+        localStorage.removeItem(key);
+    });
+
+    location.href = "login.html";
+});
+
+// ==========================================
+// TIMER MODES
+// ==========================================
+
+document.querySelectorAll(".mode").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        if (running || startTime) return;
+
+        document.querySelectorAll(".mode").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        duration = Number(button.dataset.minutes) * 60;
+        remaining = duration;
+
+        selectedMode =
+            button.dataset.minutes === "25"
+                ? "Pomodoro"
+                : button.dataset.minutes === "50"
+                    ? "Long focus"
+                    : "Short break";
+
+        label("READY FOR THE MISSION", "Pick a subject and begin");
+
+        updateDisplay();
+    });
+});
+
+// ==========================================
+// START TIMER
+// ==========================================
+
+startBtn.addEventListener("click", () => {
+
+    if (running) return;
+
+    if (!token()) {
+        location.href = "login.html";
+        return;
+    }
+
+    if (!startTime) {
+    smileCount = 0;
+    previousSmileState = false;
+    updateSmileCounter();
+
+    startTime = new Date().toISOString();
+    elapsedBeforeStop = 0;
+}
+
+    running = true;
+
+    startBtn.disabled = true;
+    stopBtn.disabled = false;
+
+    lastTimerTick = Date.now();
+
+    label(
+        "MISSION IN PROGRESS",
+        "Timer runs only while your face is detected."
+    );
+
+    if (!faceDetected) {
+
+        statusText.textContent =
+            "WAITING FOR FACE DETECTION — TIMER PAUSED";
+
+    } else {
+
+        statusText.textContent =
+            "FACE DETECTED — TIMER RUNNING";
+    }
+
+    // ======================================
+    // TIMER LOOP
+    // ======================================
+
+    timerInterval = setInterval(() => {
+
+        const now = Date.now();
+
+        const delta = (now - lastTimerTick) / 1000;
+
+        lastTimerTick = now;
+
+        // Only count time when face is detected
+        if (faceDetected) {
+
+            elapsedBeforeStop += delta;
+
+            elapsedBeforeStop = Math.min(
+                elapsedBeforeStop,
+                duration
+            );
+
+        }
+
+        remaining = Math.max(
+            0,
+            duration - Math.floor(elapsedBeforeStop)
+        );
+
+        updateDisplay();
+
+        if (remaining <= 0) {
+            finishSession();
+        }
+
+    }, 250);
+});
+
+// ==========================================
+// STOP AND SAVE SESSION
+// ==========================================
+
+stopBtn.addEventListener("click", finishSession);
+
+async function finishSession() {
+
+    if (!running || !startTime) return;
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    running = false;
+
+    const actual = Math.min(
+        Math.floor(elapsedBeforeStop),
+        duration
+    );
+
+    const end = new Date();
+
+    const subject =
+        $("subject").value.trim() || "General Study";
+
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+
+    label(
+        "MISSION COMPLETE",
+        "Your effort has been recorded"
+    );
+
+    if (actual < 1) {
+
+        statusText.textContent = "No study time to save.";
+
+        reset();
+
+        return;
+    }
+
+    const session = {
+    subject,
+    mode: selectedMode,
+    startTime,
+    endTime: end.toISOString(),
+    durationSeconds: actual,
+    smileCount: smileCount
+};
+
+    statusText.textContent = "Saving your mission...";
+
+    try {
+
+        const response = await fetch(API, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token()}`
+            },
+
+            body: JSON.stringify(session)
+
+        });
+
+        if (response.status === 401) {
+
+            ["token", "userId", "userName"].forEach(key => {
+                sessionStorage.removeItem(key);
+                localStorage.removeItem(key);
+            });
+
+            location.href = "login.html";
+
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Could not save session");
+        }
+
+        statusText.textContent =
+            "Mission saved! Your progress has been updated.";
+
+        await loadDashboard();
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusText.textContent =
+            "Could not save mission. Check your backend connection.";
+    }
+
+    reset();
+}
+
+// ==========================================
+// RESET TIMER
+// ==========================================
+
+function reset() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    running = false;
+
+    startTime = null;
+
+    elapsedBeforeStop = 0;
+
+    remaining = duration;
+
+    lastTimerTick = 0;
+
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+
+    updateDisplay();
+
+    label(
+        "READY FOR THE MISSION",
+        "Pick a subject and begin"
+    );
+
+    updateFaceStatus();
+}
+
+// ==========================================
+// DASHBOARD FUNCTIONS
+// ==========================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[char]));
+}
+
+function modeIcon(mode) {
+
+    return ({
+        "Pomodoro": "🍅",
+        "Long focus": "🎯",
+        "Short break": "☕"
+    })[mode] || "⏱️";
+}
+
+function streakCount(arr) {
+
+    const days = new Set(
+        arr
+            .filter(session =>
+                session.mode !== "Short break" &&
+                Number(session.durationSeconds) > 0
+            )
+            .map(session =>
+                new Date(session.startTime).toDateString()
+            )
+    );
+
+    let count = 0;
+    let date = new Date();
+
+    if (!days.has(date.toDateString())) {
+        date.setDate(date.getDate() - 1);
+    }
+
+    while (days.has(date.toDateString())) {
+
+        count++;
+
+        date.setDate(date.getDate() - 1);
+    }
+
+    return count;
+}
+
+// ==========================================
+// LOAD DASHBOARD
+// ==========================================
+
+async function loadDashboard() {
+
+    try {
+
+        const authToken = token();
+
+        if (!authToken) {
+            location.href = "login.html";
+            return;
+        }
+
+        const response = await fetch(API, {
+
+            headers: {
+                "Authorization": `Bearer ${authToken}`,
+                "Content-Type": "application/json"
+            }
+
+        });
+
+        if (response.status === 401) {
+
+            ["token", "userId", "userName"].forEach(key => {
+                sessionStorage.removeItem(key);
+                localStorage.removeItem(key);
+            });
+
+            location.href = "login.html";
+
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch study sessions");
+        }
+
+        const data = await response.json();
+
+        const sessions = Array.isArray(data)
+            ? data
+            : (data.sessions || []);
+
+        const focus = sessions.filter(
+            session => session.mode !== "Short break"
+        );
+
+        const today = new Date().toDateString();
+
+        const todaySessions = focus.filter(
+            session =>
+                new Date(session.startTime).toDateString() === today
+        );
+
+        const seconds = todaySessions.reduce(
+            (total, session) =>
+                total + Number(session.durationSeconds || 0),
+            0
+        );
+
+        const mins = Math.floor(seconds / 60);
+
+        const hrs = Math.floor(mins / 60);
+
+        const rem = mins % 60;
+
+        $("studyTime").textContent =
+            hrs ? `${hrs}h ${rem}m` : `${mins}m`;
+
+        $("sessionCount").textContent = todaySessions.length;
+
+        $("xpToday").textContent =
+            (mins * 10).toLocaleString("en-IN");
+
+        $("streakCount").innerHTML =
+            `${streakCount(focus)} <em>days</em>`;
+
+        const pct = Math.min(seconds / 14400 * 100, 100);
+
+        $("goalProgress").style.width = pct + "%";
+
+        $("goalText").textContent = Math.round(pct) + "%";
+
+        const left = Math.max(
+            0,
+            Math.ceil((14400 - seconds) / 60)
+        );
+
+        $("goalNote").textContent = left
+            ? `${left} minutes left to complete your daily challenge.`
+            : "Daily challenge completed. Excellent work!";
+
+        const lifetime = focus.reduce(
+            (total, session) =>
+                total + Number(session.durationSeconds || 0),
+            0
+        ) / 3600;
+
+        let idx = 0;
+
+        RANKS.forEach((rank, index) => {
+            if (lifetime >= rank.hours) {
+                idx = index;
+            }
+        });
+
+        $("currentRank").textContent = RANKS[idx].name;
+
+        $("rankProgressText").textContent =
+            RANKS[idx + 1]
+                ? `${Math.ceil(RANKS[idx + 1].hours - lifetime)}h until ${RANKS[idx + 1].name}`
+                : "Highest rank achieved!";
+
+        $("historyCount").textContent =
+            `${sessions.length} RECORDED SESSIONS`;
+
+        if (!sessions.length) {
+
+            $("sessionHistory").innerHTML =
+                '<div class="empty">📚<b>No missions completed yet</b><small>Complete your first focus session to build your record.</small></div>';
+
+            return;
+        }
+
+        $("sessionHistory").innerHTML = sessions
+            .slice(0, 8)
+            .map(session => {
+
+                const date = new Date(session.startTime);
+
+                const sec = Number(session.durationSeconds || 0);
+
+                const minutes = Math.floor(sec / 60);
+
+                const durationText = minutes >= 60
+                    ? `${Math.floor(minutes / 60)}h ${minutes % 60}m`
+                    : `${minutes} min`;
+
+                return `
+                    <div class="history-item">
+                        <div class="history-left">
+                            <div class="history-icon">
+                                ${modeIcon(session.mode)}
+                            </div>
+
+                            <div class="history-info">
+                                <strong>
+                                    ${escapeHTML(session.subject || "General Study")}
+                                </strong>
+
+                                <span>
+                                    ${escapeHTML(session.mode || "Study")} ·
+                                    ${date.toLocaleDateString("en-IN", {
+                                        day: "2-digit",
+                                        month: "short",
+                                        year: "numeric"
+                                    })}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="history-details">
+                            <strong>${durationText}</strong>
+
+                            <span>
+                                ${date.toLocaleTimeString("en-IN", {
+                                    hour: "2-digit",
+                                    minute: "2-digit"
+                                })}
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+            })
+            .join("");
+
+    } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        statusText.textContent =
+            "Could not load your dashboard. Please refresh.";
+    }
+}
+
+// ==========================================
+// INITIALIZE APPLICATION
+// ==========================================
+
+updateDisplay();
+
+loadDashboard();
+
+// Start face detection independently
+initFaceDetection();
 </script>
 </body></html>
